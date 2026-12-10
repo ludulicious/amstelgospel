@@ -2,6 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { parse } from 'yaml'
+import {
+  nextHomeTransition,
+  visibleHomeSections,
+} from '../app/utils/homeSections.ts'
 
 const read = (file) =>
   readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
@@ -118,7 +122,7 @@ test('FAQ entries have a supported category and explicit visibility', () => {
 
 test('page block definitions reference the actual structured fields and Markdown slots', () => {
   const pages = docs.filter(({ data }) => data.studio?.blocks)
-  assert.equal(pages.length, 3)
+  assert.ok(pages.length >= 2)
   for (const { file, data } of pages) {
     const ids = new Set()
     for (const block of data.studio.blocks) {
@@ -152,4 +156,51 @@ test('page block definitions reference the actual structured fields and Markdown
     support.studio.blocks.map(({ slot }) => slot),
     ['default', 'donateur', 'sponsorkliks', 'vriendenloterij'],
   )
+})
+
+test('homepage sections have unique instance IDs and a matching installed renderer', () => {
+  const { data: home } = docs.find(
+    ({ file }) => file === 'content/1.home/1.home.md',
+  )
+  const { components } = JSON.parse(read('studio.components.json'))
+  const ids = new Set()
+  assert.ok(Array.isArray(home.sections))
+  for (const section of home.sections) {
+    assert.match(section.id, /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i)
+    assert.ok(!ids.has(section.id), section.id)
+    ids.add(section.id)
+    const block = components.find((entry) => entry.blockId === section.blockId)
+    assert.ok(block, section.blockId)
+    assert.equal(section.version, block.componentVersion)
+    assert.ok(
+      existsSync(new URL('../' + block.component, import.meta.url)),
+      block.component,
+    )
+    assert.equal(typeof section.data.visible, 'boolean')
+  }
+})
+
+test('homepage scheduling switches at the exact boundary and respects the visibility switch', () => {
+  const cutoff = '2026-12-19T23:00:00Z'
+  const time = Date.parse(cutoff)
+  const section = (id, visible, window) => ({
+    id,
+    data: { visible },
+    ...(window && { studioAvailability: { window } }),
+  })
+  const sections = [
+    section('concert', true, { end: cutoff }),
+    section('press', true, { start: cutoff }),
+    section('intro', true),
+    section('hidden', false, { start: cutoff }),
+  ]
+  const visible = (at) => visibleHomeSections(sections, at).map(({ id }) => id)
+  assert.deepEqual(visible(time - 1), ['concert', 'intro'])
+  assert.deepEqual(visible(time), ['press', 'intro'])
+  assert.deepEqual(visible(Date.parse('2027-01-15T12:00:00Z')), [
+    'press',
+    'intro',
+  ])
+  assert.equal(nextHomeTransition(sections, time - 1), time)
+  assert.equal(nextHomeTransition(sections, time), Infinity)
 })

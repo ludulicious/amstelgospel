@@ -97,6 +97,10 @@ export default defineNuxtConfig({
     },
   },
   hooks: {
+    'nitro:build:before'(nitro) {
+      // Docker renders the current section per request. Static exports still include the homepage.
+      if (!nitro.options.static) nitro.options.prerender.ignore.push(/^\/$/)
+    },
     'vite:configResolved'(config) {
       // MDC is nested under Nuxt Content in pnpm installations. Resolve its
       // prebundled dependencies from MDC itself instead of the project root.
