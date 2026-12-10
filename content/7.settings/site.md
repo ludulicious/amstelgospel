@@ -26,6 +26,8 @@ copy:
   eventWhenLabel: 'Wanneer'
   eventWhereLabel: 'Waar'
   ticketLink: 'Bestel je tickets'
+  broadcastLinkLabel: 'Bekijk de uitzending bij 1Amstelveen'
+  broadcastLinkPending: 'Kijklink volgt'
   questionLink: 'Stel een vraag'
   eventPrivateLabel: 'Besloten optreden'
   eventPublicLabel: 'Amstel Gospel Choir live'

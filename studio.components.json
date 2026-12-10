@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "name": "home-concert",
+      "label": "Concert",
+      "blockId": "@amstelgospel/concert",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/concert/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-ticket",
+      "installRoot": "app/components/home/concert",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "2a812a8f6bdac5222d9f6dc39196598a43774f40daf2360a3529b7336ebdffd0"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "title": { "type": "string", "title": "Titel" },
+          "eyebrow": { "type": "string", "title": "Bovenregel" },
+          "description": {
+            "type": "string",
+            "title": "Omschrijving voor zoekmachines"
+          },
+          "content": { "type": "string", "title": "Concerttekst (Markdown)" },
+          "image": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "title": "Foto",
+                "$content": { "editor": { "input": "media" } }
+              },
+              "alt": { "type": "string", "title": "Alternatieve tekst" },
+              "weergave": {
+                "type": "string",
+                "title": "Weergave",
+                "enum": ["Hele foto", "Vul het kader"]
+              },
+              "focuspunt": {
+                "type": "string",
+                "title": "Focuspunt",
+                "enum": [
+                  "Midden",
+                  "Linksboven",
+                  "Boven",
+                  "Rechtsboven",
+                  "Links",
+                  "Rechts",
+                  "Linksonder",
+                  "Onder",
+                  "Rechtsonder"
+                ]
+              }
+            },
+            "required": ["src", "alt", "weergave"],
+            "additionalProperties": false,
+            "title": "Foto"
+          },
+          "link": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Agendapagina"
+          }
+        },
+        "required": [
+          "visible",
+          "title",
+          "eyebrow",
+          "description",
+          "content",
+          "image",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "title": "A Season of Kindness",
+        "description": "Beleef A Season of Kindness, de kerstconcerten van Amstel Gospel Choir op 18 en 19 december 2026 in de Urbanuskerk in Amstelveen.",
+        "eyebrow": "Kerstconcerten 18 & 19 december 2026",
+        "image": {
+          "src": "/images/gallery-10.jpg",
+          "alt": "Amstel Gospel Choir zingt tijdens een kerstconcert",
+          "weergave": "Vul het kader",
+          "focuspunt": "Midden"
+        },
+        "link": {
+          "label": "Alles over de concerten",
+          "to": "/agenda/kerstconcerten-2026"
+        },
+        "content": "In december brengen we onze kerstconcerten naar de Urbanuskerk in Amstelveen. Warmte, samenzang en een flinke dosis gospel. Zet 18 en 19 december alvast in je agenda"
+      }
+    },
+    {
+      "name": "home-press",
+      "label": "Persbericht",
+      "blockId": "@amstelgospel/press",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/press/Section.vue",
+      "placement": [
+        "section"
+      ],
+      "icon": "i-lucide-newspaper",
+      "installRoot": "app/components/home/press",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "6ac1baa8b4330f3e78af5e41d9854328b70a1f8c1ef8bae78cadcd4358a86668"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "title": {
+            "type": "string",
+            "title": "Titel"
+          },
+          "description": {
+            "type": "string",
+            "title": "Omschrijving voor zoekmachines"
+          },
+          "content": {
+            "type": "string",
+            "title": "Bericht onder de titel",
+            "$content": {
+              "editor": { "input": "markdown" }
+            }
+          },
+          "broadcastAt": {
+            "type": "string",
+            "title": "Uitzenddatum en tijd"
+          },
+          "broadcastUrl": {
+            "type": "string",
+            "title": "Kijklink 1Amstelveen"
+          },
+          "closing": {
+            "type": "string",
+            "title": "Tekst onder de banner",
+            "$content": {
+              "editor": { "input": "markdown" }
+            }
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "title": "Foto",
+                "$content": {
+                  "editor": {
+                    "input": "media"
+                  }
+                }
+              },
+              "alt": {
+                "type": "string",
+                "title": "Alternatieve tekst"
+              },
+              "weergave": {
+                "type": "string",
+                "title": "Weergave",
+                "enum": [
+                  "Hele foto",
+                  "Vul het kader"
+                ]
+              },
+              "focuspunt": {
+                "type": "string",
+                "title": "Focuspunt",
+                "enum": [
+                  "Midden",
+                  "Linksboven",
+                  "Boven",
+                  "Rechtsboven",
+                  "Links",
+                  "Rechts",
+                  "Linksonder",
+                  "Onder",
+                  "Rechtsonder"
+                ]
+              }
+            },
+            "required": [
+              "src",
+              "alt",
+              "weergave"
+            ],
+            "additionalProperties": false,
+            "title": "Persfoto"
+          },
+          "collage": {
+            "type": "array",
+            "title": "Concertcollage (maximaal drie foto’s)",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "title": "Foto",
+                  "$content": {
+                    "editor": {
+                      "input": "media"
+                    }
+                  }
+                },
+                "alt": {
+                  "type": "string",
+                  "title": "Alternatieve tekst"
+                }
+              },
+              "required": [
+                "src",
+                "alt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "collageCaption": {
+            "type": "string",
+            "title": "Bijschrift en fotocredit"
+          },
+          "infoLink": {
+            "type": "object",
+            "title": "Meer informatie",
+            "properties": {
+              "label": {
+                "type": "string",
+                "title": "Knoptekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
+            },
+            "required": [
+              "label",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "visible",
+          "title",
+          "description",
+          "content",
+          "closing"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "title": "Terugblik op de kerstconcerten",
+        "description": "",
+        "content": "",
+        "closing": "",
+        "broadcastAt": "",
+        "broadcastUrl": "",
+        "image": {
+          "src": "",
+          "alt": "",
+          "weergave": "Hele foto"
+        },
+        "collage": [],
+        "collageCaption": "",
+        "infoLink": {
+          "label": "",
+          "to": ""
+        }
+      }
+    },
+    {
+      "name": "home-hero",
+      "label": "Introductie",
+      "blockId": "@amstelgospel/hero",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/hero/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-mic-vocal",
+      "installRoot": "app/components/home/hero",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "0f3f509886911cfa26073278259ef32f463cf4caa208d84fb0dc4b03606d73dc"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "src": {
+            "type": "string",
+            "title": "Foto",
+            "$content": { "editor": { "input": "media" } }
+          },
+          "alt": { "type": "string", "title": "Alternatieve tekst" },
+          "weergave": {
+            "type": "string",
+            "title": "Weergave",
+            "enum": ["Hele foto", "Vul het kader"]
+          },
+          "focuspunt": {
+            "type": "string",
+            "title": "Focuspunt",
+            "enum": [
+              "Midden",
+              "Linksboven",
+              "Boven",
+              "Rechtsboven",
+              "Links",
+              "Rechts",
+              "Linksonder",
+              "Onder",
+              "Rechtsonder"
+            ]
+          },
+          "eyebrow": { "type": "string", "title": "Bovenregel" },
+          "headline": {
+            "type": "array",
+            "title": "Kopregels",
+            "items": { "type": "string" }
+          },
+          "intro": { "type": "string", "title": "Introductietekst" },
+          "primary": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Eerste knop"
+          },
+          "secondary": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Tweede knop"
+          }
+        },
+        "required": [
+          "visible",
+          "src",
+          "alt",
+          "weergave",
+          "eyebrow",
+          "headline",
+          "intro",
+          "primary",
+          "secondary"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "src": "/images/2023-rsh-20230325-agc-wr-157-1876-groep-5ece3d30d1c61b08.jpg",
+        "alt": "Koor zingt met handen omhoog",
+        "weergave": "Vul het kader",
+        "eyebrow": "Gospel met hart & soul",
+        "headline": ["Voel de", "muziek", "De energie bruist"],
+        "intro": "Van de eerste noot tot dat ene kippenvelmoment. Wij zijn Amstel Gospel Choir. Muziek die raakt, energie die verbindt.",
+        "primary": { "label": "Boek Amstel Gospel Choir", "to": "/boeken" },
+        "secondary": { "label": "", "to": "" }
+      }
+    },
+    {
+      "name": "home-strip",
+      "label": "Muziekstrook",
+      "blockId": "@amstelgospel/strip",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/strip/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-music-2",
+      "installRoot": "app/components/home/strip",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "daee9a3a1b13d6e1f454fa8fb9e89b3cc784473ad1e5447a6e0ab5829e815e21"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "label": { "type": "string", "title": "Toegankelijke naam" },
+          "items": {
+            "type": "array",
+            "title": "Teksten",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["visible", "label", "items"],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "label": "Eén krachtige sound",
+        "items": [
+          "Gospel met een groove",
+          "Muziek die raakt",
+          "Energie die je voelt",
+          "Jullie moment, onze stemmen"
+        ]
+      }
+    },
+    {
+      "name": "home-about",
+      "label": "Over het koor",
+      "blockId": "@amstelgospel/about",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/about/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-users",
+      "installRoot": "app/components/home/about",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "6a23d04e7e95cc5b497b757a8477584f67a77de2166aba105ba982f31b6f9c6b"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "title": { "type": "string", "title": "Titel" },
+          "eyebrow": { "type": "string", "title": "Bovenregel" },
+          "text": { "type": "string", "title": "Tekst" },
+          "image": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "title": "Foto",
+                "$content": { "editor": { "input": "media" } }
+              },
+              "alt": { "type": "string", "title": "Alternatieve tekst" },
+              "weergave": {
+                "type": "string",
+                "title": "Weergave",
+                "enum": ["Hele foto", "Vul het kader"]
+              },
+              "focuspunt": {
+                "type": "string",
+                "title": "Focuspunt",
+                "enum": [
+                  "Midden",
+                  "Linksboven",
+                  "Boven",
+                  "Rechtsboven",
+                  "Links",
+                  "Rechts",
+                  "Linksonder",
+                  "Onder",
+                  "Rechtsonder"
+                ]
+              }
+            },
+            "required": ["src", "alt", "weergave"],
+            "additionalProperties": false,
+            "title": "Foto"
+          },
+          "link": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Link"
+          }
+        },
+        "required": ["visible", "title", "eyebrow", "text", "image", "link"],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "eyebrow": "",
+        "title": "Veel stemmen. Eén groot hart.",
+        "text": "Swingende gospel, pop met een gospeltintje en ballads die je even stil maken. Onder leiding van onze gepassioneerde dirigent Vladimir Pairel zingen we met hart en ziel. Voor jou. Voor elkaar. Voor het plezier.",
+        "image": {
+          "src": "/images/2024-hj-kaaks-photography-amstel-gospel-1b5e48c2e636072a.jpg",
+          "alt": "Foto koorleden zwarte kleding",
+          "weergave": "Vul het kader",
+          "focuspunt": "Midden"
+        },
+        "link": { "label": "Dit is Amstel Gospel Choir", "to": "/over-ons" }
+      }
+    },
+    {
+      "name": "home-agenda",
+      "label": "Agenda",
+      "blockId": "@amstelgospel/agenda",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/agenda/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-calendar-days",
+      "installRoot": "app/components/home/agenda",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "3e781af040019f58e578eb9eaf253311a2b402097656c0d5c8543652396f8553"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "title": { "type": "string", "title": "Titel" },
+          "link": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Agendalink"
+          },
+          "publicLabel": {
+            "type": "string",
+            "title": "Label openbaar concert"
+          },
+          "privateLabel": {
+            "type": "string",
+            "title": "Label besloten optreden"
+          },
+          "emptyText": {
+            "type": "string",
+            "title": "Tekst bij een lege agenda"
+          }
+        },
+        "required": [
+          "visible",
+          "title",
+          "link",
+          "publicLabel",
+          "privateLabel",
+          "emptyText"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "title": "",
+        "link": { "label": "Concertagenda", "to": "/agenda" },
+        "publicLabel": "Live concert",
+        "privateLabel": "Besloten optreden",
+        "emptyText": "Nieuwe concerten volgen. Houd onze socials in de gaten!"
+      }
+    },
+    {
+      "name": "home-join",
+      "label": "Meezingen",
+      "blockId": "@amstelgospel/join",
+      "componentVersion": "1.0.0",
+      "local": true,
+      "component": "app/components/home/join/Section.vue",
+      "placement": ["section"],
+      "icon": "i-lucide-user-round-plus",
+      "installRoot": "app/components/home/join",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "aa2968333f70192a29b28c843879c2d650673a307f6b69adfc4b3db406006c57"
+      },
+      "props": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean",
+            "title": "Zichtbaar",
+            "default": true
+          },
+          "title": { "type": "string", "title": "Titel" },
+          "text": { "type": "string", "title": "Tekst" },
+          "link": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string", "title": "Linktekst" },
+              "to": { "type": "string", "title": "Bestemming" }
+            },
+            "required": ["label", "to"],
+            "additionalProperties": false,
+            "title": "Link"
+          },
+          "words": {
+            "type": "array",
+            "title": "Decoratieve woorden",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["visible", "title", "text", "link", "words"],
+        "additionalProperties": false
+      },
+      "example": {
+        "visible": true,
+        "title": "Jouw dinsdag kan wel wat gospel gebruiken.",
+        "text": "Samen zingen geeft energie. Kom luisteren, zing mee en ontdek of onze AGC-familie bij je past. Er is nu een wachtlijst, maar een repetitie bezoeken kan altijd.",
+        "link": { "label": "Kom een keer meezingen", "to": "/meezingen" },
+        "words": ["SING", "IT!"]
+      }
+    }
+  ]
+}

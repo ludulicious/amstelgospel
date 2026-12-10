@@ -41,13 +41,15 @@ Een bestand `content/3.events/mijn-concert.md` krijgt de route `/agenda/mijn-con
 
 Concerten kunnen een afbeelding (`image.src` en `image.alt`) of een videobestand (`video.src`) krijgen via de media-selector. Beide velden zijn optioneel. Als beide zijn ingevuld, toont de concertpagina de video met afspeelbediening in de header. Gebruik bijvoorbeeld een MP4-bestand; de video speelt niet automatisch af. Zonder video wordt de afbeelding getoond.
 
-## Homepageblokken tonen of verbergen
+## Homepage bewerken in Sections
 
-Open **Home** en gebruik de ja/nee-velden onder `visibility`: `concert` (concertpromotie), `hero` (introductie), `strip` (muziekstrook), `about` (over het koor), `agenda` en `join` (meezingen). Zet een veld op `false` om dat blok te verbergen; de inhoud blijft bewaard. Zet het op `true` om het weer te tonen.
+Open **Home → Sections** en kies **Concert**, **Persbericht**, **Introductie**, **Muziekstrook**, **Over het koor**, **Agenda** of **Meezingen**. In elk blok kun je de eigen teksten, foto's en links bewerken. Met de pijlen zet je het blok op een andere plek. De website volgt deze volgorde.
 
-Bewerk de homepageconcertpromotie via **Home → Concert**. Deze tab bevat titel, omschrijving, datumregel (`eyebrow`), foto, fotolabel, knop en een eigen Markdowneditor met alinea's, nadruk, links en lijsten. Alles staat in `content/1.home/1.home.md`; de promotie heeft geen apart document meer.
+De eindtijd van **Concert** en de begintijd van **Persbericht** staan in de sectieplanning op 20 december 2026 om 00.00 uur (Europe/Amsterdam). Het persbericht heeft geen einddatum. Vul de uitzendtijd, kijklink en persfoto aan onder **Persbericht** zodra ze beschikbaar zijn.
 
-Zet na de concerten `visibility.concert` in **Home** op `false`. De introductie wordt dan de eerste sectie; de paginatitel, omschrijving en social-afbeelding gebruiken de algemene homepagegegevens. Je hoeft de concerttekst niet te verwijderen. Werk voor een volgend concert de Markdownpromotie en de bijbehorende agendapagina apart bij.
+Zet **Zichtbaar** uit om een blok tijdelijk te verbergen. De inhoud blijft bewaard. **Meezingen** staat op dit moment uit. Onder **Concert** kun je ook de concerttekst in Markdown schrijven. De koppeling naar de agendapagina bepaalt waar de ticketinformatie vandaan komt.
+
+Als je **Concert** verbergt, gebruikt de website de algemene paginatitel en omschrijving en de foto van de introductie voor delen op sociale media.
 
 ## Nieuwe pagina
 
@@ -96,12 +98,6 @@ De frontmatter `studio.blocks` bepaalt welke tabs Studio toont. Een Markdownblok
 **Full document** blijft beschikbaar voor de volledige Markdownbron, inclusief componenten en slotmarkeringen. Gebruik die tab om de structuur aan te passen of een ontbrekend slot te herstellen. De gewone bloktabs bewerken alleen hun eigen inhoud. Tabwisselingen slaan niets op; Save changes bewaart de hele pagina. Preview en publiceren werken zoals bij andere pagina's.
 
 Voor een volgende pagina: voeg de gewenste `studio.blocks` toe, declareer eventuele gestructureerde velden in de collectie en maak een Vue-contentcomponent die de benoemde slots in de gewenste indeling toont. Studio voegt de tabs automatisch toe. De tabnamen staan los van de koppen in de tekst.
-
-## Homepage bewerken via tabs
-
-**Home** heeft tabs voor **Concert**, **Introductie**, **Muziekstrook**, **Over het koor**, **Agenda**, **Meezingen**, **Zichtbaarheid** en **Animaties**. De bijbehorende velden staan per sectie bij elkaar. Introductie bevat ook de foto, knoppen, fotolabels en stickertekst. Meezingen bevat de decoratieve woorden. Details bevat de paginatitel en omschrijving voor zoekmachines.
-
-De tab **Concert** bevat de concertpromotie, met velden en een Markdowneditor in dezelfde tab. Via **Home → Zichtbaarheid → concert** toon of verberg je deze sectie.
 
 ## Markdown-afbeeldingen
 

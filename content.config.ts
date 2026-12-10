@@ -54,6 +54,106 @@ const studioBlocks = z
   .optional()
   .editor({ hidden: true })
 
+const section = z.object({
+  id: z.string().uuid(),
+  version: z.literal('1.0.0'),
+  studioAvailability: z
+    .object({
+      window: z
+        .object({
+          start: z.string().datetime({ offset: true }).optional(),
+          end: z.string().datetime({ offset: true }).optional(),
+          timeZone: z.string(),
+        })
+        .optional(),
+    })
+    .passthrough()
+    .optional(),
+})
+const homeSections = z.array(
+  z.discriminatedUnion('blockId', [
+    section.extend({
+      blockId: z.literal('@amstelgospel/concert'),
+      data: z.object({
+        visible: z.boolean(),
+        title: z.string().min(1),
+        description: z.string(),
+        eyebrow: z.string(),
+        content: z.string(),
+        image: homePhoto,
+        link,
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/press'),
+      data: z.object({
+        visible: z.boolean(),
+        collage: z.array(image).max(3).optional(),
+        collageCaption: z.string().optional(),
+        infoLink: link.optional(),
+        title: z.string().min(1),
+        description: z.string(),
+        content: z.string(),
+        closing: z.string(),
+        broadcastAt: z.string().optional(),
+        broadcastUrl: z.string().optional(),
+        image: homePhoto.optional(),
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/hero'),
+      data: homePhoto.extend({
+        visible: z.boolean(),
+        eyebrow: z.string(),
+        headline: z.array(z.string()),
+        intro: z.string(),
+        primary: link,
+        secondary: link,
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/strip'),
+      data: z.object({
+        visible: z.boolean(),
+        label: z.string(),
+        items: z.array(z.string()),
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/about'),
+      data: z.object({
+        visible: z.boolean(),
+        eyebrow: z.string(),
+        title: z.string(),
+        text: z.string(),
+        image: homePhoto,
+        link,
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/agenda'),
+      data: z.object({
+        visible: z.boolean(),
+        title: z.string(),
+        link,
+        publicLabel: z.string(),
+        privateLabel: z.string(),
+        emptyText: z.string(),
+      }),
+    }),
+    section.extend({
+      blockId: z.literal('@amstelgospel/join'),
+      data: z.object({
+        visible: z.boolean(),
+        title: z.string(),
+        text: z.string(),
+        link,
+        words: z.array(z.string()),
+      }),
+    }),
+  ]),
+)
+
 // Nuxt Content maps integer schemas to TEXT; use number for numeric SQL sorting.
 const sortOrder = z.number().nonnegative().default(0)
 export default defineContentConfig({
@@ -65,51 +165,8 @@ export default defineContentConfig({
         pageName,
         title: z.string(),
         description: z.string(),
-        visibility: z.object({
-          concert: z.boolean().default(true),
-          hero: z.boolean().default(true),
-          strip: z.boolean().default(true),
-          about: z.boolean().default(true),
-          agenda: z.boolean().default(true),
-          join: z.boolean().default(true),
-        }),
-        concert: z.object({
-          title: z.string().min(1),
-          description: z.string(),
-          eyebrow: z.string(),
-          image: homePhoto,
-          link,
-        }),
-        studio: studioBlocks,
-        hero: homePhoto.extend({
-          eyebrow: z.string(),
-          headline: z.array(z.string()),
-          intro: z.string(),
-          primary: link,
-          secondary: link,
-        }),
         motion: z.object({ play: z.string(), pause: z.string() }),
-        agenda: z.object({
-          title: z.string(),
-          link,
-          publicLabel: z.string(),
-          privateLabel: z.string(),
-          emptyText: z.string(),
-        }),
-        strip: z.object({ label: z.string(), items: z.array(z.string()) }),
-        about: z.object({
-          eyebrow: z.string(),
-          title: z.string(),
-          text: z.string(),
-          image: homePhoto,
-          link,
-        }),
-        join: z.object({
-          title: z.string(),
-          text: z.string(),
-          link,
-          words: z.array(z.string()),
-        }),
+        sections: homeSections,
       }),
     }),
     menu: defineCollection({
@@ -292,6 +349,8 @@ export default defineContentConfig({
           eventWhenLabel: z.string(),
           eventWhereLabel: z.string(),
           ticketLink: z.string(),
+          broadcastLinkLabel: z.string(),
+          broadcastLinkPending: z.string(),
           questionLink: z.string(),
           eventPrivateLabel: z.string(),
           eventPublicLabel: z.string(),

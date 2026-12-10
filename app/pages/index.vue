@@ -1,10 +1,6 @@
 <script setup lang="ts">
 const homepage = ref<HTMLElement | null>(null)
 const motionPaused = ref(false)
-const aftermovieOpen = ref(false)
-const { data: aftermovie } = await useAsyncData('home-aftermovie', () =>
-  queryCollection('videos').where('youtubeId', '=', '8BetgX2Dhu8').first(),
-)
 let revealObserver: IntersectionObserver | undefined
 
 onMounted(() => {
@@ -33,37 +29,63 @@ onBeforeUnmount(() => revealObserver?.disconnect())
 const { data: home } = await useAsyncData('home', () =>
   queryCollection('home').first(),
 )
-const concert = computed(() => home.value?.concert)
-const { copy } = await useInterfaceCopy()
-const { data: concertEvent } = await useAsyncData('home-concert-event', () => {
-  const path = concert.value?.link.to.split(/[?#]/)[0]
-  return path?.startsWith('/agenda/')
-    ? queryCollection('events').path(path).first()
-    : Promise.resolve(null)
+const route = useRoute()
+const previewTime = computed(() => {
+  const value = import.meta.dev ? route.query.effectiveAt : undefined
+  const time = typeof value === 'string' ? Date.parse(value) : NaN
+  return Number.isFinite(time) ? time : undefined
 })
-const hasConcertTickets = computed(
-  () =>
-    !!concertEvent.value?.ticketUrl && concertEvent.value.access === 'public',
+const clock = useState('home-section-clock', () => Date.now())
+const sections = computed(() =>
+  visibleHomeSections(
+    home.value?.sections ?? [],
+    previewTime.value ?? clock.value,
+  ),
 )
-const showConcert = computed(
-  () => home.value?.visibility.concert && !!concert.value,
-)
-const headingTag = (section: 'hero' | 'about' | 'agenda' | 'join') => {
-  const sections = ['concert', 'hero', 'about', 'agenda', 'join'] as const
-  const firstVisible = sections.find((key) =>
-    key === 'concert' ? showConcert.value : home.value?.visibility[key],
-  )
-  return firstVisible === section ? 'h1' : 'h2'
+let timer: ReturnType<typeof setTimeout> | undefined
+function refreshClock() {
+  clearTimeout(timer)
+  clock.value = Date.now()
+  if (previewTime.value !== undefined) return
+  const next = nextHomeTransition(home.value?.sections ?? [], clock.value)
+  if (Number.isFinite(next)) {
+    timer = setTimeout(
+      refreshClock,
+      Math.min(next - clock.value, 2_147_483_647),
+    )
+  }
 }
+onMounted(() => {
+  refreshClock()
+  document.addEventListener('visibilitychange', refreshClock)
+  watch([previewTime, () => home.value?.sections], refreshClock)
+})
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  document.removeEventListener('visibilitychange', refreshClock)
+})
+const firstHeading = computed(() =>
+  sections.value.find((section) => section.blockId !== '@amstelgospel/strip'),
+)
+const feature = computed(() =>
+  sections.value.find(
+    (section) =>
+      section.blockId === '@amstelgospel/concert' ||
+      section.blockId === '@amstelgospel/press',
+  ),
+)
+const hero = computed(() =>
+  home.value?.sections.find(
+    (section) => section.blockId === '@amstelgospel/hero',
+  ),
+)
 useSeoMeta({
-  title: () => (showConcert.value ? concert.value?.title : home.value?.title),
-  description: () =>
-    showConcert.value ? concert.value?.description : home.value?.description,
-  ogTitle: () => (showConcert.value ? concert.value?.title : home.value?.title),
+  title: () => feature.value?.data.title ?? home.value?.title,
+  description: () => feature.value?.data.description ?? home.value?.description,
+  ogTitle: () => feature.value?.data.title ?? home.value?.title,
   ogDescription: () =>
-    showConcert.value ? concert.value?.description : home.value?.description,
-  ogImage: () =>
-    showConcert.value ? concert.value?.image.src : home.value?.hero.src,
+    feature.value?.data.description ?? home.value?.description,
+  ogImage: () => feature.value?.data.image?.src || hero.value?.data.src,
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -74,200 +96,50 @@ useSeoMeta({
     class="homepage"
     :class="{ 'motion-paused': motionPaused }"
   >
-    <section v-if="showConcert && concert" class="concert-feature page-pad">
-      <div class="concert-sparkles" aria-hidden="true">
-        <span
-          v-for="star in 32"
-          :key="star"
-          class="concert-sparkle"
-          :style="{
-            '--star-x': `${(star * 29) % 98}%`,
-            '--star-y': `${(star * 17) % 92}%`,
-            '--star-size': `${star % 4 === 0 ? 26 : star % 3 === 0 ? 12 : 4}px`,
-            '--star-delay': `${star * -0.7}s`,
-          }"
-        />
-      </div>
-      <div class="concert-copy" data-reveal>
-        <p class="eyebrow">{{ concert.eyebrow }}</p>
-        <h1 :aria-label="concert.title">
-          <span
-            v-for="(word, index) in concert.title.split(' ')"
-            :key="index"
-            class="entrance-word"
-            aria-hidden="true"
-            :style="{ '--word-delay': `${index * 110}ms` }"
-            >{{ word }}</span
-          >
-        </h1>
-        <ContentRenderer :value="home" class="concert-content" />
-        <div class="concert-actions">
-          <a
-            v-if="hasConcertTickets"
-            :href="concertEvent?.ticketUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button button-gold"
-            >{{ copy.ticketLink }}<UIcon name="i-lucide-arrow-up-right"
-          /></a>
-        </div>
-      </div>
-      <div class="concert-photo">
-        <component
-          :is="aftermovie ? 'button' : 'div'"
-          :type="aftermovie ? 'button' : undefined"
-          :aria-label="aftermovie ? 'Bekijk de aftermovie van 2025' : undefined"
-          class="concert-photo-viewport"
-          :class="{ 'concert-photo-play': aftermovie }"
-          @click="aftermovie && (aftermovieOpen = true)"
-        >
-          <PlacementPhoto
-            :photo="concert.image"
-            default-display="Vul het kader"
-            fetchpriority="high"
-          />
-          <span v-if="aftermovie" class="concert-play-icon" aria-hidden="true">
-            <UIcon name="i-lucide-play" />
-          </span>
-        </component>
-        <p v-if="aftermovie" class="concert-photo-caption">
-          Proef de sfeer van onze kerstconcerten in 2025
-        </p>
-      </div>
-      <button
-        class="motion-toggle"
-        type="button"
-        :aria-pressed="motionPaused"
-        @click="motionPaused = !motionPaused"
-      >
-        <span aria-hidden="true">{{ motionPaused ? '▶' : 'Ⅱ' }}</span>
-        {{ motionPaused ? home.motion.play : home.motion.pause }}
-      </button>
-    </section>
-    <UModal
-      v-model:open="aftermovieOpen"
-      title="Aftermovie 2025"
-      :description="copy.youtubeNotice"
-      :ui="{ content: 'max-w-5xl' }"
-    >
-      <template #body>
-        <iframe
-          v-if="aftermovieOpen && aftermovie"
-          :src="`https://www.youtube-nocookie.com/embed/${aftermovie.youtubeId}?autoplay=1&rel=0`"
-          title="Amstel Gospel Choir — aftermovie 2025"
-          class="aftermovie-video"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin"
-        />
-      </template>
-    </UModal>
-    <section
-      v-if="home.visibility.hero"
-      class="home-hero page-pad"
-      :class="{ 'home-hero-solo': !showConcert }"
-    >
-      <div class="hero-copy" data-reveal>
-        <p class="eyebrow"><span class="live-dot" />{{ home.hero.eyebrow }}</p>
-        <component :is="headingTag('hero')">
-          <span
-            v-for="(line, i) in home.hero.headline"
-            :key="line"
-            :class="{ 'hero-highlight': i === 2 }"
-            >{{ line }}</span
-          >
-        </component>
-        <p class="hero-intro">{{ home.hero.intro }}</p>
-        <div class="hero-actions">
-          <NuxtLink class="button button-gold" :to="home.hero.primary.to"
-            >{{ home.hero.primary.label
-            }}<UIcon name="i-lucide-arrow-up-right" /></NuxtLink
-          ><NuxtLink class="text-link" :to="home.hero.secondary.to"
-            >{{ home.hero.secondary.label }}<UIcon name="i-lucide-arrow-right"
-          /></NuxtLink>
-        </div>
-      </div>
-      <div class="hero-photo-wrap" data-reveal>
-        <div class="hero-photo">
-          <PlacementPhoto
-            :photo="home.hero"
-            default-display="Vul het kader"
-            :loading="showConcert ? 'lazy' : 'eager'"
-            :fetchpriority="showConcert ? 'auto' : 'high'"
-          />
-        </div>
-      </div>
-    </section>
-    <div
-      v-if="home.visibility.strip"
-      class="music-strip"
-      :aria-label="home.strip.label"
-    >
-      <div class="music-track">
-        <div
-          v-for="copy in 2"
-          :key="copy"
-          class="music-track-group"
-          :aria-hidden="copy === 2 ? true : undefined"
-        >
-          <span v-for="item in home.strip.items" :key="item"
-            ><span aria-hidden="true">✳</span>{{ item }}</span
-          >
-        </div>
-      </div>
-    </div>
-    <section v-if="home.visibility.about" class="intro-section page-pad">
-      <div class="intro-photo" data-reveal>
-        <PlacementPhoto
-          :photo="home.about.image"
-          default-display="Vul het kader"
-          loading="lazy"
-        />
-      </div>
-      <div class="intro-copy" data-reveal>
-        <p class="eyebrow">{{ home.about.eyebrow }}</p>
-        <component :is="headingTag('about')">{{ home.about.title }}</component>
-        <p>{{ home.about.text }}</p>
-        <NuxtLink class="text-link" :to="home.about.link.to"
-          >{{ home.about.link.label }}<UIcon name="i-lucide-arrow-up-right"
-        /></NuxtLink>
-      </div>
-    </section>
-    <section v-if="home.visibility.agenda" class="agenda-section page-pad">
-      <div class="section-heading" data-reveal>
-        <component :is="headingTag('agenda')">{{
-          home.agenda.title
-        }}</component>
-        <NuxtLink :to="home.agenda.link.to" class="text-link"
-          >{{ home.agenda.link.label }}<UIcon name="i-lucide-arrow-right"
-        /></NuxtLink>
-      </div>
-      <EventList
-        :limit="3"
-        :public-label="home.agenda.publicLabel"
-        :private-label="home.agenda.privateLabel"
-        :empty-text="home.agenda.emptyText"
+    <template v-for="section in sections" :key="section.id">
+      <HomeConcertSection
+        v-if="section.blockId === '@amstelgospel/concert'"
+        :section="section"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+        :motion="home.motion"
+        :show-motion-toggle="section.id === feature?.id"
+        v-model:paused="motionPaused"
       />
-    </section>
-    <section v-if="home.visibility.join" class="join-banner page-pad">
-      <UIcon name="i-lucide-mic-vocal" class="join-mic" aria-hidden="true" />
-      <div data-reveal>
-        <component :is="headingTag('join')">{{ home.join.title }}</component>
-        <p>{{ home.join.text }}</p>
-        <NuxtLink :to="home.join.link.to" class="button button-ink"
-          >{{ home.join.link.label }}<UIcon name="i-lucide-arrow-up-right"
-        /></NuxtLink>
-      </div>
-      <span class="join-word" aria-hidden="true"
-        ><template v-for="(word, index) in home.join.words" :key="index"
-          ><br v-if="index" />{{ word }}</template
-        ></span
-      >
-    </section>
-    <div
-      v-if="!showConcert && Object.values(home.visibility).some(Boolean)"
-      class="page-pad"
-    >
+      <HomePressSection
+        v-else-if="section.blockId === '@amstelgospel/press'"
+        :section="section"
+        :motion="home.motion"
+        :show-motion-toggle="section.id === feature?.id"
+        v-model:paused="motionPaused"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+      />
+      <HomeHeroSection
+        v-else-if="section.blockId === '@amstelgospel/hero'"
+        :section="section"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+        :has-concert="!!feature"
+      />
+      <HomeStripSection
+        v-else-if="section.blockId === '@amstelgospel/strip'"
+        :section="section"
+      />
+      <HomeAboutSection
+        v-else-if="section.blockId === '@amstelgospel/about'"
+        :section="section"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+      />
+      <HomeAgendaSection
+        v-else-if="section.blockId === '@amstelgospel/agenda'"
+        :section="section"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+      />
+      <HomeJoinSection
+        v-else-if="section.blockId === '@amstelgospel/join'"
+        :section="section"
+        :heading="section.id === firstHeading?.id ? 'h1' : 'h2'"
+      />
+    </template>
+    <div v-if="!feature && sections.length" class="page-pad">
       <button
         class="motion-toggle motion-toggle-inline"
         type="button"
