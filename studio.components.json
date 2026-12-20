@@ -118,7 +118,7 @@
       "installRoot": "app/components/home/press",
       "integrity": {
         "algorithm": "sha256",
-        "value": "6ac1baa8b4330f3e78af5e41d9854328b70a1f8c1ef8bae78cadcd4358a86668"
+        "value": "015672d11fd551ac261f02284a14478d2c53d2d6fb29b7e748538dfb1244596d"
       },
       "props": {
         "type": "object",
