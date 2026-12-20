@@ -286,7 +286,7 @@ export default defineContentConfig({
         title: z.string().min(1),
         visible: z.boolean().default(true),
         order: sortOrder,
-        image,
+        image: image.extend({ originalSrc: z.string().optional() }),
         thumbnail: image.optional(),
         categories: z.array(z.string().trim().min(1)).default([]),
         credit: z.string().optional(),

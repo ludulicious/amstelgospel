@@ -10,7 +10,29 @@ const props = defineProps<{
 const paused = defineModel<boolean>('paused', { required: true })
 const data = computed(() => props.section.data)
 const { copy } = await useInterfaceCopy()
-const photos = computed(() => data.value.collage?.filter(photo => photo.src).slice(0, 3) ?? [])
+const collage = computed(() => data.value.collage?.filter(photo => photo.src).slice(0, 3) ?? [])
+
+// Studio can keep the original URL in a placement after a library crop.
+const { data: sources } = await useAsyncData(
+  () => `press-collage:${JSON.stringify(collage.value.map(photo => photo.src))}`,
+  async () => {
+    const photos = collage.value
+    if (!photos.length) return []
+
+    const library = await queryCollection('photos')
+      .select('image', 'thumbnail')
+      .order('id', 'ASC')
+      .all()
+
+    return photos.map(({ src }, index) => {
+      const entry = library.find(photo => photo.image.src === src)
+        ?? library.find(photo => photo.image.originalSrc === src)
+      if (index > 0 && entry?.thumbnail?.src) return entry.thumbnail.src
+      return entry?.image.src || src
+    })
+  },
+)
+
 const broadcastLink = computed(() => {
   const url = data.value.broadcastUrl?.trim()
   return url && /^https?:\/\//i.test(url) ? url : undefined
@@ -38,7 +60,7 @@ const broadcastLink = computed(() => {
           }"
         />
       </div>
-      <div class="press-feature" :class="{ 'has-photos': photos.length }">
+      <div class="press-feature" :class="{ 'has-photos': collage.length }">
         <div class="press-headline">
           <component :is="heading">{{ data.title }}</component>
           <div v-if="data.content" class="press-intro">
@@ -69,15 +91,15 @@ const broadcastLink = computed(() => {
             >{{ data.infoLink.label }}</UButton>
           </div>
         </div>
-        <figure v-if="photos.length" class="press-collage">
+        <figure v-if="collage.length" class="press-collage">
           <div class="press-prints">
             <NuxtImg
-              v-for="(photo, index) in photos"
+              v-for="(photo, index) in collage"
               :key="index"
-              :src="photo.src"
+              :src="sources?.[index] || photo.src"
               :alt="photo.alt"
               width="1080"
-              height="720"
+              fit="inside"
               :sizes="index === 0
                 ? 'xs:83vw sm:82vw md:660px 960:44vw lg:44vw xl:660px'
                 : 'xs:44vw sm:44vw md:350px 960:24vw lg:24vw xl:360px'"
@@ -192,7 +214,7 @@ const broadcastLink = computed(() => {
 }
 .press-print {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto 4 / 3;
   height: auto;
   border: clamp(3px, .4vw, 6px) solid var(--color-paper);
   box-shadow: 0 4px 12px rgb(0 0 0 / 24%);
@@ -200,6 +222,7 @@ const broadcastLink = computed(() => {
 .press-print:first-child {
   grid-column: 1 / -1;
   width: 94%;
+  aspect-ratio: auto 16 / 9;
   justify-self: center;
   transform: rotate(-3deg);
 }
