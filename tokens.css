@@ -23,7 +23,9 @@
   --color-ink-soft: oklch(34% 0.045 310);
   --color-overlay: oklch(25% 0.045 310 / 0.2);
   --color-focus: oklch(50% 0.2 295);
-  --font-display: 'Big Shoulders Variable', 'Arial Narrow', sans-serif;
+  --font-display:
+    'Big Shoulders Variable', 'Big Shoulders Fallback', 'Arial Narrow',
+    sans-serif;
   --font-body: 'DM Sans Variable', Arial, sans-serif;
   --space-1: 4px;
   --space-2: 8px;

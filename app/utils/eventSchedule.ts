@@ -13,12 +13,19 @@ export const parseEffectiveAt = (value: unknown): number | undefined => {
   return Number.isFinite(time) ? time : undefined
 }
 
+export const compareEventSlots = (
+  a: EventSlot,
+  b: EventSlot,
+  descending = false,
+) => {
+  const order =
+    a.date.localeCompare(b.date) ||
+    a.time.localeCompare(b.time, 'nl', { numeric: true })
+  return descending ? -order : order
+}
+
 export const sortedEventSchedule = (schedule: EventSlot[] = []) =>
-  [...schedule].sort(
-    (a, b) =>
-      a.date.localeCompare(b.date) ||
-      a.time.localeCompare(b.time, 'nl', { numeric: true }),
-  )
+  [...schedule].sort((a, b) => compareEventSlots(a, b))
 
 export const lastEventDate = (schedule: EventSlot[] = []) => {
   const sorted = sortedEventSchedule(schedule).filter((slot) =>

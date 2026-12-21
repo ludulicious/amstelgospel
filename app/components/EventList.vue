@@ -38,11 +38,7 @@ const visibleEvents = computed(() => {
         ? event.slot.date < today.value
         : event.slot.date >= today.value,
     )
-    .sort(
-      (a, b) =>
-        a.slot.date.localeCompare(b.slot.date) ||
-        a.slot.time.localeCompare(b.slot.time, 'nl', { numeric: true }),
-    )
+    .sort((a, b) => compareEventSlots(a.slot, b.slot, props.showPast))
   return props.limit ? list.slice(0, props.limit) : list
 })
 const month = (date: string) =>
@@ -74,7 +70,9 @@ const month = (date: string) =>
             : publicLabel || copy.publicEventLabel
         }}</span>
         <h3>{{ event.title }}</h3>
-        <p>{{ event.location }} · {{ event.city }}</p>
+        <p v-if="eventPlaceLines(event.location, event.city).length">
+          {{ eventPlaceLines(event.location, event.city).join(' · ') }}
+        </p>
         <p class="event-time">{{ event.slot.time }}</p>
       </div>
       <UIcon name="i-lucide-arrow-up-right" class="event-arrow" />

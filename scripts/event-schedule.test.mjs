@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   amsterdamDateFromTime,
+  compareEventSlots,
   eventPlaceLines,
   isEventPast,
   lastEventDate,
@@ -51,6 +52,25 @@ test('isEventPast stays false through the last scheduled date and flips to true 
   assert.equal(isEventPast(schedule, '2026-12-19'), false)
   assert.equal(isEventPast(schedule, '2026-12-20'), true)
   assert.equal(isEventPast([], '2026-12-20'), false)
+})
+
+test('compareEventSlots sorts ascending for upcoming and most-recent-first when descending', () => {
+  const slots = [
+    { date: '2026-09-27', time: '09:00 uur' },
+    { date: '2026-12-19', time: '14:00 en 20:00 uur' },
+    { date: '2026-11-15', time: '14:00 uur' },
+    { date: '2026-12-18', time: '20:00 uur' },
+  ]
+  assert.deepEqual(
+    [...slots]
+      .sort((a, b) => compareEventSlots(a, b, false))
+      .map((s) => s.date),
+    ['2026-09-27', '2026-11-15', '2026-12-18', '2026-12-19'],
+  )
+  assert.deepEqual(
+    [...slots].sort((a, b) => compareEventSlots(a, b, true)).map((s) => s.date),
+    ['2026-12-19', '2026-12-18', '2026-11-15', '2026-09-27'],
+  )
 })
 
 test('eventPlaceLines omits empty values and deduplicates identical location and city', () => {

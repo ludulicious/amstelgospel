@@ -2,29 +2,35 @@
 const homepage = ref<HTMLElement | null>(null)
 const motionPaused = ref(false)
 let revealObserver: IntersectionObserver | undefined
+let revealFrame: number | undefined
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-revealed')
-        revealObserver?.unobserve(entry.target)
+  revealFrame = requestAnimationFrame(() => {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-revealed')
+          revealObserver?.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.12 },
+    )
+    homepage.value?.querySelectorAll('[data-reveal]').forEach((element) => {
+      // SSR already displays these elements. Replaying an entrance on hydration
+      // would make visible content disappear and then fade back in.
+      const bounds = element.getBoundingClientRect()
+      if (bounds.top >= window.innerHeight || bounds.bottom <= 0) {
+        revealObserver?.observe(element)
       }
-    },
-    { threshold: 0.12 },
-  )
-  homepage.value?.querySelectorAll('[data-reveal]').forEach((element) => {
-    // SSR already displays these elements. Replaying an entrance on hydration
-    // would make visible content disappear and then fade back in.
-    const bounds = element.getBoundingClientRect()
-    if (bounds.top >= window.innerHeight || bounds.bottom <= 0) {
-      revealObserver?.observe(element)
-    }
+    })
   })
 })
-onBeforeUnmount(() => revealObserver?.disconnect())
+onBeforeUnmount(() => {
+  if (revealFrame !== undefined) cancelAnimationFrame(revealFrame)
+  revealObserver?.disconnect()
+})
 
 const { data: home } = await useAsyncData('home', () =>
   queryCollection('home').first(),

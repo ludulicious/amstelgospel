@@ -137,7 +137,6 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   ui: { colorMode: false, fonts: false },
   app: {
-    pageTransition: { name: 'page', mode: 'default', duration: 240 },
     head: {
       htmlAttrs: { lang: 'nl' },
       link: [

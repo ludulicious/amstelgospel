@@ -81,7 +81,7 @@ const lightboxPhoto = computed(() => ({
   width: 100%;
   height: auto;
   max-height: min(36rem, 75svh);
-  aspect-ratio: auto;
+  aspect-ratio: auto 3 / 2;
   object-fit: contain;
   object-position: center;
 }
