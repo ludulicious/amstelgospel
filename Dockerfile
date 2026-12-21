@@ -29,6 +29,7 @@ ENV HOST=0.0.0.0
 ENV PORT=3000
 
 COPY --from=builder --chown=node:node /app/.output ./.output
+RUN mkdir -p /app/.ipx-cache && chown node:node /app/.ipx-cache
 USER node
 
 EXPOSE 3000

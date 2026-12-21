@@ -5,6 +5,7 @@ import { dirname, join, resolve, sep } from 'node:path'
 const CACHE_VERSION = 'ipx-runtime-cache-v1'
 const MAX_CACHE_BYTES = 25 * 1024 * 1024
 const AUTO_FORMAT_RE = /(?:^|[&,])(?:f|format)[:=_]auto(?:$|[&,])/i
+let writeWarningLogged = false
 
 export interface ParsedIpxPath {
   modifiers: string
@@ -209,8 +210,8 @@ export async function writeCachedIpx(
   const binTmp = `${bin}${suffix}`
   const metaTmp = `${meta}${suffix}`
 
-  await mkdir(dirname(bin), { recursive: true })
   try {
+    await mkdir(dirname(bin), { recursive: true })
     await writeFile(binTmp, entry.body)
     await rename(binTmp, bin)
     await writeFile(
@@ -221,7 +222,12 @@ export async function writeCachedIpx(
       }),
     )
     await rename(metaTmp, meta)
-  } catch {
+  } catch (error) {
+    if (!writeWarningLogged) {
+      writeWarningLogged = true
+      const message = error instanceof Error ? error.message : String(error)
+      console.warn(`[ipx-cache] failed to write ${cacheDir}: ${message}`)
+    }
     await Promise.allSettled([
       rm(binTmp, { force: true }),
       rm(metaTmp, { force: true }),
