@@ -1,5 +1,7 @@
 .git
 node_modules
+.pnpm-store
+.ipx-cache
 .nuxt
 .output
 .data
@@ -12,5 +14,6 @@ dist
 .cursor
 .hallmark
 .openai
+public/images/*-original-*
 Dockerfile
 .dockerignore

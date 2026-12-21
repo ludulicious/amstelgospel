@@ -24,6 +24,7 @@ export default defineNuxtConfig({
     contactJoinCc: '',
     contactDonateTo: '',
     contactDonateCc: '',
+    ipxCacheDir: '/tmp/amstel-gospel-ipx-cache',
     public: { turnstileSiteKey: '0x4AAAAAAFVXTP1ufSmtL9UJ' },
   },
   compatibilityDate: '2026-09-01',
@@ -65,6 +66,9 @@ export default defineNuxtConfig({
   image: {
     quality: 80,
     screens: { xs: 320, sm: 601, md: 851, lg: 1200, xl: 1680 },
+    ipx: {
+      maxAge: 60 * 60 * 24 * 30,
+    },
   },
   css: ['~/assets/css/main.css'],
   icon: {
@@ -98,8 +102,10 @@ export default defineNuxtConfig({
   },
   hooks: {
     'nitro:build:before'(nitro) {
-      // Docker renders the current section per request. Static exports still include the homepage.
-      if (!nitro.options.static) nitro.options.prerender.ignore.push(/^\/$/)
+      // Docker renders the homepage and IPX variants at request time. Static exports still include both.
+      if (!nitro.options.static) {
+        nitro.options.prerender.ignore.push(/^\/$/, /^\/_ipx\//)
+      }
     },
     'vite:configResolved'(config) {
       // MDC is nested under Nuxt Content in pnpm installations. Resolve its

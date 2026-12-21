@@ -35,8 +35,11 @@ previews; displayed photos are resized by IPX. SVG logos remain vector images.
 
 `pnpm generate` includes optimized image files in the static export. The gallery
 also registers enlarged image variants during server rendering, so opening its
-initially closed modal works without an image server. `pnpm build` supports IPX
-image processing on the Nuxt server. Rebuild after adding or changing uploads.
+initially closed modal works without an image server. `pnpm build` (used by
+Docker) skips `/_ipx/` prerendering and serves resized variants on demand through
+IPX with a 30-day `Cache-Control` header and a runtime disk cache (default
+`/tmp/amstel-gospel-ipx-cache`, configurable via `NUXT_IPX_CACHE_DIR`). Rebuild
+after adding or changing uploads.
 
 ## Deploy with Docker
 
@@ -45,7 +48,15 @@ docker build -t amstel-gospel-choir .
 docker run -d --name amstel-gospel-choir --restart unless-stopped -p 3000:3000 amstel-gospel-choir
 ```
 
-The image builds with Node.js 22 and the pinned pnpm version, then runs the Nuxt server as a non-root user on port 3000. Only the production output is copied into the runtime image. A health check requests the homepage every 30 seconds. Put your deployment's HTTPS reverse proxy in front of port 3000. Rebuild the image after content changes.
+The image builds on `node:22-slim` with the pinned pnpm version, caches
+installed/native dependencies before copying source files, excludes Marpos
+Studio `*-original-*` backup uploads from the build context, and runs the Nuxt
+server as a non-root user on port 3000. Only the production output is copied
+into the runtime image. A health check requests the homepage every 30 seconds.
+Put your deployment's HTTPS reverse proxy in front of port 3000. Optionally mount
+a persistent volume (for example `/app/.ipx-cache`) and set
+`NUXT_IPX_CACHE_DIR=/app/.ipx-cache` so resized IPX images stay warm across
+deployments. Rebuild the image after content changes.
 
 ## Edit in Marpos Studio
 
