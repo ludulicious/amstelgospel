@@ -171,7 +171,8 @@ const eventRecap = z
     report: z
       .string()
       .optional()
-      .editor({ input: 'textarea', label: 'Verslag (Markdown)' })
+      // Marpos Studio renders its rich Markdown editor for input: 'markdown'.
+      .editor({ input: 'markdown' as 'textarea', label: 'Verslag' })
       .describe(
         'Verslag van het afgelopen evenement in Markdown. Zonder verslag blijft de oorspronkelijke tekst zichtbaar.',
       ),
