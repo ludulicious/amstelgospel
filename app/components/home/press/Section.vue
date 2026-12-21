@@ -10,7 +10,9 @@ const props = defineProps<{
 const paused = defineModel<boolean>('paused', { required: true })
 const data = computed(() => props.section.data)
 const { copy } = await useInterfaceCopy()
-const collage = computed(() => data.value.collage?.filter(photo => photo.src).slice(0, 3) ?? [])
+const collage = computed(
+  () => data.value.collage?.filter((photo) => photo.src).slice(0, 3) ?? [],
+)
 
 // Keep one editable Markdown field and break only at a paragraph boundary.
 const copyParts = computed(() => {
@@ -18,26 +20,38 @@ const copyParts = computed(() => {
   const split = collage.value.length ? content.search(/\r?\n[ \t]*\r?\n/) : -1
   return split < 0
     ? { intro: content, remainder: '' }
-    : { intro: content.slice(0, split), remainder: content.slice(split).trimStart() }
+    : {
+        intro: content.slice(0, split),
+        remainder: content.slice(split).trimStart(),
+      }
 })
 
 // Studio can keep the original URL in a placement after a library crop.
 const { data: sources } = await useAsyncData(
-  () => `press-collage:${JSON.stringify(collage.value.map(photo => photo.src))}`,
+  () =>
+    `press-collage:${JSON.stringify(collage.value.map((photo) => photo.src))}`,
   async () => {
     const photos = collage.value
     if (!photos.length) return []
 
     const library = await queryCollection('photos')
-      .select('image', 'thumbnail')
+      .select('id', 'title', 'credit', 'image', 'thumbnail')
       .order('id', 'ASC')
       .all()
 
     return photos.map(({ src }, index) => {
-      const entry = library.find(photo => photo.image.src === src)
-        ?? library.find(photo => photo.image.originalSrc === src)
-      if (index > 0 && entry?.thumbnail?.src) return entry.thumbnail.src
-      return entry?.image.src || src
+      const entry =
+        library.find((photo) => photo.image.src === src) ??
+        library.find((photo) => photo.image.originalSrc === src)
+      const fullSrc = entry?.image.src || src
+      const displaySrc =
+        index > 0 && entry?.thumbnail?.src ? entry.thumbnail.src : fullSrc
+      return {
+        displaySrc,
+        fullSrc,
+        title: entry?.title,
+        description: entry?.credit || undefined,
+      }
     })
   },
 )
@@ -89,11 +103,17 @@ const broadcastLink = computed(() => {
                 <UButton
                   :to="broadcastLink"
                   :disabled="!broadcastLink"
-                  :aria-describedby="broadcastLink ? undefined : `watch-pending-${section.id}`"
+                  :aria-describedby="
+                    broadcastLink ? undefined : `watch-pending-${section.id}`
+                  "
                   trailing-icon="i-lucide-arrow-up-right"
                   class="button button-gold"
-                >{{ copy.broadcastLinkLabel }}</UButton>
-                <small v-if="!broadcastLink" :id="`watch-pending-${section.id}`">
+                  >{{ copy.broadcastLinkLabel }}</UButton
+                >
+                <small
+                  v-if="!broadcastLink"
+                  :id="`watch-pending-${section.id}`"
+                >
                   {{ copy.broadcastLinkPending }}
                 </small>
               </div>
@@ -103,27 +123,42 @@ const broadcastLink = computed(() => {
                 variant="link"
                 trailing-icon="i-lucide-arrow-right"
                 class="press-info"
-              >{{ data.infoLink.label }}</UButton>
+                >{{ data.infoLink.label }}</UButton
+              >
             </div>
           </div>
         </div>
         <figure v-if="collage.length" class="press-collage">
           <div class="press-prints">
-            <NuxtImg
+            <PhotoTrigger
               v-for="(photo, index) in collage"
               :key="index"
-              :src="sources?.[index] || photo.src"
-              :alt="photo.alt"
-              width="1080"
-              fit="inside"
-              :sizes="index === 0
-                ? 'xs:83vw sm:82vw md:660px 960:44vw lg:44vw xl:660px'
-                : 'xs:44vw sm:44vw md:350px 960:24vw lg:24vw xl:360px'"
-              format="webp"
               class="press-print"
-            />
+              :photo="{
+                src: sources?.[index]?.fullSrc || photo.src,
+                alt: photo.alt,
+                title: sources?.[index]?.title,
+                description: sources?.[index]?.description,
+              }"
+            >
+              <NuxtImg
+                :src="sources?.[index]?.displaySrc || photo.src"
+                :alt="photo.alt"
+                width="1080"
+                fit="inside"
+                :sizes="
+                  index === 0
+                    ? 'xs:83vw sm:82vw md:660px 960:44vw lg:44vw xl:660px'
+                    : 'xs:44vw sm:44vw md:350px 960:24vw lg:24vw xl:360px'
+                "
+                format="webp"
+                class="press-print-img"
+              />
+            </PhotoTrigger>
           </div>
-          <figcaption v-if="data.collageCaption">{{ data.collageCaption }}</figcaption>
+          <figcaption v-if="data.collageCaption">
+            {{ data.collageCaption }}
+          </figcaption>
         </figure>
       </div>
       <UButton
@@ -133,12 +168,17 @@ const broadcastLink = computed(() => {
         :icon="paused ? 'i-lucide-play' : 'i-lucide-pause'"
         :aria-pressed="paused"
         @click="paused = !paused"
-      >{{ paused ? motion.play : motion.pause }}</UButton>
+        >{{ paused ? motion.play : motion.pause }}</UButton
+      >
     </header>
 
     <div v-if="data.closing || data.image?.src" class="press-story page-pad">
       <div class="prose-content">
-        <PlacementPhoto v-if="data.image?.src" :photo="data.image" default-display="Hele foto" />
+        <PlacementPhoto
+          v-if="data.image?.src"
+          :photo="data.image"
+          default-display="Hele foto"
+        />
         <MDC v-if="data.closing" :value="data.closing" />
       </div>
     </div>
@@ -203,7 +243,7 @@ const broadcastLink = computed(() => {
   color: var(--color-gold-light);
 }
 .press-watch .button:disabled {
-  opacity: .8;
+  opacity: 0.8;
 }
 .press-watch .button:disabled::after {
   animation: none;
@@ -212,7 +252,7 @@ const broadcastLink = computed(() => {
   min-height: 52px;
   color: var(--color-paper);
   text-decoration: underline;
-  text-underline-offset: .25em;
+  text-underline-offset: 0.25em;
 }
 .press-release .button {
   max-width: 100%;
@@ -231,17 +271,28 @@ const broadcastLink = computed(() => {
 }
 .press-print {
   width: 100%;
+  height: auto;
+  border: clamp(3px, 0.4vw, 6px) solid var(--color-paper);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 24%);
+}
+.press-print:hover,
+.press-print:focus-visible {
+  z-index: 2;
+}
+.press-print-img {
+  display: block;
+  width: 100%;
   aspect-ratio: auto 4 / 3;
   height: auto;
-  border: clamp(3px, .4vw, 6px) solid var(--color-paper);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 24%);
 }
 .press-print:first-child {
   grid-column: 1 / -1;
   width: 94%;
-  aspect-ratio: auto 16 / 9;
   justify-self: center;
   transform: rotate(-3deg);
+}
+.press-print:first-child .press-print-img {
+  aspect-ratio: auto 16 / 9;
 }
 .press-print:nth-child(2) {
   margin-block-start: -8%;
@@ -261,7 +312,7 @@ const broadcastLink = computed(() => {
   margin-block-start: var(--space-4);
   text-align: center;
   color: var(--color-gold-light);
-  font-size: .8rem;
+  font-size: 0.8rem;
 }
 .press-masthead .motion-toggle {
   background: transparent;

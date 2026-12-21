@@ -23,20 +23,30 @@ const format = computed(() =>
       ? props.size
       : 'normal',
 )
+const lightboxPhoto = computed(() => ({
+  src: props.src,
+  alt: props.alt || '',
+  title: props.title || undefined,
+}))
 </script>
 
 <template>
-  <NuxtImg
-    :src="src"
-    :alt="alt || ''"
-    :title="title"
+  <PhotoTrigger
+    :photo="lightboxPhoto"
     class="prose-image"
     :data-size="format"
     :data-align="align"
     :style="customWidth ? { width: customWidth, maxWidth: '100%' } : undefined"
-    format="webp"
-    width="1200"
-    sizes="xs:100vw sm:100vw md:800px lg:800px"
-    loading="lazy"
-  />
+  >
+    <NuxtImg
+      :src="src"
+      :alt="alt || ''"
+      :title="title"
+      class="prose-image-img"
+      format="webp"
+      width="1200"
+      sizes="xs:100vw sm:100vw md:800px lg:800px"
+      loading="lazy"
+    />
+  </PhotoTrigger>
 </template>

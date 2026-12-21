@@ -83,6 +83,7 @@ const hasConcertTickets = computed(
       >
         <PlacementPhoto
           :photo="data.image"
+          :lightbox="!aftermovie"
           default-display="Vul het kader"
           fetchpriority="high"
         />

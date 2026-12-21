@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { copy } = await useInterfaceCopy()
+const { openPhotos } = usePhotoLightbox()
 const { data: data } = await useAsyncData('photos', () =>
   queryCollection('photos')
     .where('visible', '=', true)
@@ -35,21 +36,17 @@ const photos = computed(() =>
     (p) => !category.value || p.categories?.includes(category.value),
   ),
 )
-const isOpen = ref(false)
-const selectedIndex = ref(0)
-const selected = computed(() => photos.value[selectedIndex.value])
 function show(index: number) {
-  selectedIndex.value = index
-  isOpen.value = true
+  openPhotos(
+    photos.value.map((photo) => ({
+      src: photo.image.src,
+      alt: photo.image.alt,
+      title: photo.title,
+      description: photo.credit || undefined,
+    })),
+    index,
+  )
 }
-function step(direction: number) {
-  selectedIndex.value =
-    (selectedIndex.value + direction + photos.value.length) %
-    photos.value.length
-}
-watch(category, () => {
-  selectedIndex.value = 0
-})
 </script>
 <template>
   <section class="gallery-section">
@@ -91,45 +88,5 @@ watch(category, () => {
         /><span>{{ photo.title }} <UIcon name="i-lucide-expand" /></span>
       </button>
     </div>
-    <UModal
-      v-if="isOpen"
-      v-model:open="isOpen"
-      :title="selected?.title"
-      :description="selected?.credit || copy.footerEyebrow"
-      :ui="{
-        content: 'max-w-5xl h-[calc(100dvh-2rem)]',
-        header: 'shrink-0',
-        title: 'gallery-modal-title',
-        body: 'flex-1 min-h-0 overflow-hidden flex flex-col',
-      }"
-      ><template #body
-        ><div
-          class="lightbox"
-          @keydown.left.prevent="step(-1)"
-          @keydown.right.prevent="step(1)"
-        >
-          <NuxtImg
-            v-if="selected"
-            v-bind="galleryLightboxImage"
-            :src="selected.image.src"
-            :alt="selected.image.alt"
-          />
-          <div class="lightbox-controls">
-            <UButton
-              icon="i-lucide-arrow-left"
-              color="neutral"
-              variant="outline"
-              :aria-label="copy.previousPhotoLabel"
-              @click="step(-1)"
-            /><span>{{ selectedIndex + 1 }} / {{ photos.length }}</span
-            ><UButton
-              icon="i-lucide-arrow-right"
-              color="neutral"
-              variant="outline"
-              :aria-label="copy.nextPhotoLabel"
-              @click="step(1)"
-            />
-          </div></div></template
-    ></UModal>
   </section>
 </template>

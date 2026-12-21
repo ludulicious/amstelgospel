@@ -927,17 +927,60 @@ dd {
   line-height: 1.15;
 }
 .lightbox {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
 }
-.lightbox img {
-  width: 100%;
-  height: 0;
+.lightbox-swipeable {
+  touch-action: pan-y;
+  user-select: none;
+}
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+  transition: transform 180ms ease-out;
+}
+.lightbox-stage.is-dragging {
+  transition: none;
+}
+.lightbox-stage img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transition: opacity 180ms ease;
+}
+.lightbox-stage img.is-loading {
+  opacity: 0;
+}
+.lightbox-loader {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2.5px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-top-color: var(--color-ink);
+  opacity: 0;
+  animation:
+    lightbox-loader-fade 160ms ease 120ms forwards,
+    lightbox-spin 700ms linear infinite;
+  pointer-events: none;
+}
+@keyframes lightbox-loader-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lightbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .lightbox-controls {
   display: flex;
@@ -945,6 +988,128 @@ dd {
   justify-content: space-between;
   align-items: center;
   margin-top: var(--space-4);
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lightbox-modal-content {
+    height: calc(100dvh - 0.75rem);
+    max-width: calc(
+      100dvw - 0.75rem - env(safe-area-inset-left, 0px) -
+        env(safe-area-inset-right, 0px)
+    );
+  }
+  .lightbox-modal-header {
+    padding: 0.5rem 2.75rem 0.5rem 0.75rem;
+    min-height: 2.5rem;
+  }
+  .lightbox-modal-close {
+    top: 0.25rem;
+    inset-inline-end: 0.45rem;
+  }
+  .lightbox-modal-header .gallery-modal-title {
+    font-size: 18px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lightbox-modal-description {
+    display: none;
+  }
+  .lightbox-modal-body {
+    padding: 0.35rem 0.75rem 0.5rem;
+  }
+  .lightbox-controls {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    pointer-events: none;
+  }
+  .lightbox-nav-prev,
+  .lightbox-nav-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+    backdrop-filter: blur(4px);
+  }
+  .lightbox-nav-prev {
+    left: var(--space-2);
+  }
+  .lightbox-nav-next {
+    right: var(--space-2);
+  }
+  .lightbox-counter {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-2);
+    transform: translateX(-50%);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--color-ink) 78%, transparent);
+    color: var(--color-paper);
+  }
+}
+.photo-trigger {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: inherit;
+}
+.placement-photo-trigger {
+  width: 100%;
+}
+.hero-photo .placement-photo-trigger {
+  height: 100%;
+}
+.hero-photo:has(.photo-whole) .placement-photo-trigger {
+  height: auto;
+}
+.photo-trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.photo-trigger-badge {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 78%, transparent);
+  color: var(--color-paper);
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+.photo-trigger:hover .photo-trigger-badge,
+.photo-trigger:focus-visible .photo-trigger-badge {
+  opacity: 1;
+}
+@media (hover: none) {
+  .photo-trigger-badge {
+    opacity: 0.78;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-stage,
+  .lightbox-stage img,
+  .photo-trigger-badge {
+    transition: none;
+  }
+  .lightbox-loader {
+    animation: none;
+    opacity: 0.7;
+  }
 }
 .error-page {
   min-height: 100vh;
@@ -1831,6 +1996,11 @@ dd {
   max-width: 520px;
   height: auto;
   margin-inline: auto;
+}
+.prose-content .prose-image-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .prose-content .prose-image[data-size='compact'] {
   max-width: 360px;

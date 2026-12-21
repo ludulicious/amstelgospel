@@ -16,6 +16,7 @@ useHead({
     <NuxtRouteAnnouncer />
     <main id="main"><NuxtPage /></main>
     <SiteFooter v-if="showSiteChrome" />
+    <PhotoLightbox />
     <CookieConsent />
   </UApp>
 </template>

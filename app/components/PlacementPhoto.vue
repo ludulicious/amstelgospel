@@ -1,13 +1,21 @@
 <script setup lang="ts">
 import type { Collections } from '@nuxt/content'
 
-const props = defineProps<{
-  photo: Collections['information']['image']
-  defaultDisplay?: 'Hele foto' | 'Vul het kader'
-}>()
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(
+  defineProps<{
+    photo: Collections['information']['image']
+    defaultDisplay?: 'Hele foto' | 'Vul het kader'
+    lightbox?: boolean
+  }>(),
+  { lightbox: true },
+)
 
 const showWhole = computed(
-  () => (props.photo.weergave ?? props.defaultDisplay ?? 'Hele foto') === 'Hele foto',
+  () =>
+    (props.photo.weergave ?? props.defaultDisplay ?? 'Hele foto') ===
+    'Hele foto',
 )
 
 const positions = {
@@ -27,10 +35,35 @@ const objectPosition = computed(() =>
     ? positions[props.photo.focuspunt]
     : undefined,
 )
+
+const lightboxPhoto = computed(() => ({
+  src: props.photo.src,
+  alt: props.photo.alt || '',
+}))
 </script>
 
 <template>
+  <PhotoTrigger
+    v-if="lightbox"
+    :photo="lightboxPhoto"
+    class="placement-photo-trigger"
+  >
+    <NuxtImg
+      v-bind="$attrs"
+      :src="photo.src"
+      :alt="photo.alt"
+      :class="{ 'photo-whole': showWhole }"
+      :style="{ objectPosition }"
+      format="webp"
+      fit="inside"
+      width="800"
+      sizes="xs:100vw sm:50vw md:50vw lg:50vw xl:50vw"
+      densities="1x 2x"
+    />
+  </PhotoTrigger>
   <NuxtImg
+    v-else
+    v-bind="$attrs"
     :src="photo.src"
     :alt="photo.alt"
     :class="{ 'photo-whole': showWhole }"
