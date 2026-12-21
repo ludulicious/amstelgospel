@@ -12,6 +12,15 @@ const data = computed(() => props.section.data)
 const { copy } = await useInterfaceCopy()
 const collage = computed(() => data.value.collage?.filter(photo => photo.src).slice(0, 3) ?? [])
 
+// Keep one editable Markdown field and break only at a paragraph boundary.
+const copyParts = computed(() => {
+  const content = data.value.content?.trim() ?? ''
+  const split = collage.value.length ? content.search(/\r?\n[ \t]*\r?\n/) : -1
+  return split < 0
+    ? { intro: content, remainder: '' }
+    : { intro: content.slice(0, split), remainder: content.slice(split).trimStart() }
+})
+
 // Studio can keep the original URL in a placement after a library crop.
 const { data: sources } = await useAsyncData(
   () => `press-collage:${JSON.stringify(collage.value.map(photo => photo.src))}`,
@@ -62,33 +71,40 @@ const broadcastLink = computed(() => {
       </div>
       <div class="press-feature" :class="{ 'has-photos': collage.length }">
         <div class="press-headline">
-          <component :is="heading">{{ data.title }}</component>
-          <div v-if="data.content" class="press-intro">
-            <MDC :value="data.content" />
-          </div>
-          <p v-if="data.broadcastAt" class="press-airtime">
-            Uitzending bij 1Amstelveen op {{ data.broadcastAt }}.
-          </p>
-          <div class="press-actions">
-            <div class="press-watch">
-              <UButton
-                :to="broadcastLink"
-                :disabled="!broadcastLink"
-                :aria-describedby="broadcastLink ? undefined : `watch-pending-${section.id}`"
-                trailing-icon="i-lucide-arrow-up-right"
-                class="button button-gold"
-              >{{ copy.broadcastLinkLabel }}</UButton>
-              <small v-if="!broadcastLink" :id="`watch-pending-${section.id}`">
-                {{ copy.broadcastLinkPending }}
-              </small>
+          <div class="press-lead">
+            <component :is="heading">{{ data.title }}</component>
+            <div v-if="copyParts.intro" class="press-intro">
+              <MDC :value="copyParts.intro" />
             </div>
-            <UButton
-              v-if="data.infoLink?.to && data.infoLink.label"
-              :to="data.infoLink.to"
-              variant="link"
-              trailing-icon="i-lucide-arrow-right"
-              class="press-info"
-            >{{ data.infoLink.label }}</UButton>
+          </div>
+          <div class="press-details">
+            <div v-if="copyParts.remainder" class="press-intro">
+              <MDC :value="copyParts.remainder" />
+            </div>
+            <p v-if="data.broadcastAt" class="press-airtime">
+              Uitzending bij 1Amstelveen op {{ data.broadcastAt }}.
+            </p>
+            <div class="press-actions">
+              <div class="press-watch">
+                <UButton
+                  :to="broadcastLink"
+                  :disabled="!broadcastLink"
+                  :aria-describedby="broadcastLink ? undefined : `watch-pending-${section.id}`"
+                  trailing-icon="i-lucide-arrow-up-right"
+                  class="button button-gold"
+                >{{ copy.broadcastLinkLabel }}</UButton>
+                <small v-if="!broadcastLink" :id="`watch-pending-${section.id}`">
+                  {{ copy.broadcastLinkPending }}
+                </small>
+              </div>
+              <UButton
+                v-if="data.infoLink?.to && data.infoLink.label"
+                :to="data.infoLink.to"
+                variant="link"
+                trailing-icon="i-lucide-arrow-right"
+                class="press-info"
+              >{{ data.infoLink.label }}</UButton>
+            </div>
           </div>
         </div>
         <figure v-if="collage.length" class="press-collage">
@@ -164,6 +180,7 @@ const broadcastLink = computed(() => {
   margin-block-start: var(--space-5);
   font-size: clamp(1rem, 1.3vw, 1.125rem);
 }
+.press-details .press-intro,
 .press-intro :deep(p + p) {
   margin-block-start: 1em;
 }
@@ -257,6 +274,17 @@ const broadcastLink = computed(() => {
 }
 .press-story img {
   margin-block: var(--space-6);
+}
+@media (width < 60rem) {
+  .press-feature.has-photos .press-headline {
+    display: contents;
+  }
+  .press-feature.has-photos .press-details {
+    order: 1;
+  }
+  .press-feature.has-photos .press-details > :first-child {
+    margin-block-start: 0;
+  }
 }
 @media (min-width: 60rem) {
   .press-feature.has-photos {
