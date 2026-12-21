@@ -20,6 +20,34 @@ image:
   weergave: Hele foto
 video:
   src: https://www.youtube-nocookie.com/embed/8BetgX2Dhu8?rel=0
+studio:
+  blocks:
+    - id: recap
+      label: Terugblik
+      type: fields
+      field: recap
+recap:
+  title: ''
+  summary: Drie uitverkochte kerstconcerten vol warmte, samenzang en gospel in de St. Urbanuskerk in Amstelveen.
+  report: |-
+    ## Drie uitverkochte concerten in de St. Urbanuskerk
+
+    Op 18 en 19 december 2026 toverde Amstel Gospel Choir de Amstelveense St. Urbanuskerk opnieuw om in kerstsfeer met maar liefst drie uitverkochte kerstconcerten rond het thema ***A Season of Kindness***.
+
+    Samen met ons publiek vierden we een weekend vol warmte, krachtige gospel en verstilde momenten. We hopen dat de boodschap *“treat people with kindness”* nog lang blijft naklinken.
+
+    Bedankt aan iedereen die erbij was, meezong en deze concerten onvergetelijk maakte!
+  photosTitle: Sfeerbeelden van de kerstconcerten
+  photosCaption: Kerstconcerten 2026 · Hein Kaaks Photography
+  photos:
+    - src: /images/hj-kaaks-photography-amstel-gospel-choir-82ac3fcb2059f094.jpg
+      alt: Gospelkoor zingt en kijkt blij tijdens het kerstconcert
+    - src: /images/hj-kaaks-photography-amstel-gospel-choir-f14a10c44049f376.jpg
+      alt: Amstel Gospel Choir treedt op in de St. Urbanuskerk
+    - src: /images/hj-kaaks-photography-amstel-gospel-choir-b7b4af4c6984f932.jpg
+      alt: Het koor zingt tijdens het kerstconcert in de kerk
+  video:
+    src: ''
 ---
 ## A Season of Kindness
 

@@ -29,40 +29,31 @@ onBeforeUnmount(() => revealObserver?.disconnect())
 const { data: home } = await useAsyncData('home', () =>
   queryCollection('home').first(),
 )
-const route = useRoute()
-const previewTime = computed(() => {
-  const value = import.meta.dev ? route.query.effectiveAt : undefined
-  const time = typeof value === 'string' ? Date.parse(value) : NaN
-  return Number.isFinite(time) ? time : undefined
-})
-const clock = useState('home-section-clock', () => Date.now())
+const { previewTime, clock, effectiveTime } = useEffectiveTime()
 const sections = computed(() =>
-  visibleHomeSections(
-    home.value?.sections ?? [],
-    previewTime.value ?? clock.value,
-  ),
+  visibleHomeSections(home.value?.sections ?? [], effectiveTime.value),
 )
 let timer: ReturnType<typeof setTimeout> | undefined
-function refreshClock() {
+function scheduleNextTransition() {
   clearTimeout(timer)
   clock.value = Date.now()
   if (previewTime.value !== undefined) return
   const next = nextHomeTransition(home.value?.sections ?? [], clock.value)
   if (Number.isFinite(next)) {
     timer = setTimeout(
-      refreshClock,
+      scheduleNextTransition,
       Math.min(next - clock.value, 2_147_483_647),
     )
   }
 }
 onMounted(() => {
-  refreshClock()
-  document.addEventListener('visibilitychange', refreshClock)
-  watch([previewTime, () => home.value?.sections], refreshClock)
+  scheduleNextTransition()
+  document.addEventListener('visibilitychange', scheduleNextTransition)
+  watch([previewTime, () => home.value?.sections], scheduleNextTransition)
 })
 onBeforeUnmount(() => {
   clearTimeout(timer)
-  document.removeEventListener('visibilitychange', refreshClock)
+  document.removeEventListener('visibilitychange', scheduleNextTransition)
 })
 const firstHeading = computed(() =>
   sections.value.find((section) => section.blockId !== '@amstelgospel/strip'),

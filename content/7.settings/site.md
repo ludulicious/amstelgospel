@@ -31,6 +31,13 @@ copy:
   questionLink: 'Stel een vraag'
   eventPrivateLabel: 'Besloten optreden'
   eventPublicLabel: 'Amstel Gospel Choir live'
+  eventRecapEyebrow: 'Terugblik'
+  eventRecapReportEyebrow: 'Verslag'
+  eventArchiveTitle: 'Zo was het.'
+  eventEndedNotice: 'Dit optreden heeft plaatsgevonden.'
+  eventRecapPhotosTitle: "Foto's van dit optreden"
+  eventMoreEventsLink: 'Bekijk komende optredens'
+  eventMoreMediaLink: "Meer foto's en video's"
   formTitle: 'Vertel het ons'
   formIntro: 'Vul je bericht in. We nemen zo snel mogelijk contact met je op.'
   privacyLink: 'Lees over je privacy'

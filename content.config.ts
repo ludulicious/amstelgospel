@@ -154,6 +154,58 @@ const homeSections = z.array(
   ]),
 )
 
+const eventRecap = z
+  .object({
+    title: z
+      .string()
+      .optional()
+      .editor({ label: 'Titel terugblik' })
+      .describe(
+        'Optionele kop voor na afloop; zonder titel wordt de titel van het evenement gebruikt.',
+      ),
+    summary: z
+      .string()
+      .optional()
+      .editor({ input: 'textarea', label: 'Korte inleiding' })
+      .describe('Optionele introductietekst onder de kop in de terugblik.'),
+    report: z
+      .string()
+      .optional()
+      .editor({ input: 'textarea', label: 'Verslag (Markdown)' })
+      .describe(
+        'Verslag van het afgelopen evenement in Markdown. Zonder verslag blijft de oorspronkelijke tekst zichtbaar.',
+      ),
+    photosTitle: z
+      .string()
+      .optional()
+      .editor({ label: 'Kop fotoselectie' })
+      .describe('Optionele kop boven de geselecteerde foto’s.'),
+    photosCaption: z
+      .string()
+      .optional()
+      .editor({ label: 'Bijschrift of fotocredit' })
+      .describe('Optioneel bijschrift of fotocredit bij de fotoselectie.'),
+    photos: z
+      .array(image)
+      .default([])
+      .editor({ label: 'Fotoselectie uit mediabibliotheek' })
+      .describe(
+        'Kies één of meer foto’s uit de mediabibliotheek voor de terugblik.',
+      ),
+    video: z
+      .object({
+        src: z
+          .string()
+          .optional()
+          .editor({ input: 'media', label: 'Aftermovie / terugblikvideo' })
+          .describe(
+            'Optionele YouTube-link of videobestand voor de terugblik na afloop.',
+          ),
+      })
+      .optional(),
+  })
+  .optional()
+
 // Nuxt Content maps integer schemas to TEXT; use number for numeric SQL sorting.
 const sortOrder = z.number().nonnegative().default(0)
 export default defineContentConfig({
@@ -273,9 +325,16 @@ export default defineContentConfig({
         image: headerPhoto.optional(),
         video: z
           .object({
-            src: z.string().editor({ input: 'media' }),
+            src: z
+              .string()
+              .editor({ input: 'media', label: 'Promotievideo' })
+              .describe(
+                'Optionele promotievideo (YouTube-link of videobestand) voorafgaand aan het evenement.',
+              ),
           })
           .optional(),
+        studio: studioBlocks,
+        recap: eventRecap,
       }),
     }),
     photos: defineCollection({
@@ -354,6 +413,13 @@ export default defineContentConfig({
           questionLink: z.string(),
           eventPrivateLabel: z.string(),
           eventPublicLabel: z.string(),
+          eventRecapEyebrow: z.string(),
+          eventRecapReportEyebrow: z.string(),
+          eventArchiveTitle: z.string(),
+          eventEndedNotice: z.string(),
+          eventRecapPhotosTitle: z.string(),
+          eventMoreEventsLink: z.string(),
+          eventMoreMediaLink: z.string(),
           formTitle: z.string(),
           formIntro: z.string(),
           privacyLink: z.string(),

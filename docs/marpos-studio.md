@@ -41,6 +41,17 @@ Een bestand `content/3.events/mijn-concert.md` krijgt de route `/agenda/mijn-con
 
 Concerten kunnen een afbeelding (`image.src` en `image.alt`) of een videobestand (`video.src`) krijgen via de media-selector. Beide velden zijn optioneel. Als beide zijn ingevuld, toont de concertpagina de video met afspeelbediening in de header. Gebruik bijvoorbeeld een MP4-bestand; de video speelt niet automatisch af. Zonder video wordt de afbeelding getoond.
 
+### Terugblik na afloop en tijdlijn-voorvertoning
+
+Zodra de laatste datum uit `schedule` voorbij is (in tijdzone `Europe/Amsterdam`), schakelt de evenementpagina automatisch over naar een aparte **Terugblik**-lay-out zonder ticketknop. In Marpos Studio heeft elk evenement een eigen tab **Terugblik** (via `studio.blocks` op het veld `recap`) met:
+
+- `title` en `summary`: optionele kop en korte inleiding voor na afloop.
+- `report`: het verslag van het evenement in Markdown (vervangt de oorspronkelijke aankondigingstekst; als dit veld leeg blijft, valt de pagina terug op de oorspronkelijke tekst).
+- `photosTitle`, `photosCaption` en `photos`: een selectie van foto's uit de mediabibliotheek (`4.photos`). Titel, bijschrift/credit, thumbnails en lightbox worden automatisch gekoppeld aan de mediabibliotheek.
+- `video.src`: optionele aftermovie of terugblikvideo (gewone YouTube-link, YouTube-embed of lokaal videobestand). Vóór het evenement wordt de promotievideo uit `video.src` gebruikt; na afloop gebruikt de pagina uitsluitend `recap.video.src` en valt zonder aftermovie terug op een foto.
+
+Zowel de agendapagina (`/agenda`) als de individuele evenementpagina's (`/agenda/<slug>`) reageren in ontwikkelmodus op de tijdlijn van Marpos Studio (`?effectiveAt=...`), zodat je alvast kunt bekijken hoe de agenda en een evenement er vóór en ná afloop uitzien.
+
 ## Homepage bewerken in Sections
 
 Open **Home → Sections** en kies **Concert**, **Persbericht**, **Introductie**, **Muziekstrook**, **Over het koor**, **Agenda** of **Meezingen**. In elk blok kun je de eigen teksten, foto's en links bewerken. Met de pijlen zet je het blok op een andere plek. De website volgt deze volgorde.

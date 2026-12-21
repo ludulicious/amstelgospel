@@ -16,19 +16,15 @@ const props = withDefaults(
     emptyText: '',
   },
 )
+const route = useRoute()
 const { data: events } = await useAsyncData('events', () =>
   queryCollection('events').all(),
 )
-const today = useState('today', () =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(
-    new Date(),
-  ),
-)
-onMounted(() => {
-  today.value = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Amsterdam',
-  }).format(new Date())
-})
+const { effectiveDate: today } = useEffectiveTime()
+const eventLink = (path: string) =>
+  import.meta.dev && typeof route.query.effectiveAt === 'string'
+    ? { path, query: { effectiveAt: route.query.effectiveAt } }
+    : path
 const visibleEvents = computed(() => {
   const list = (events.value || [])
     .flatMap((event) =>
@@ -62,7 +58,7 @@ const month = (date: string) =>
     <NuxtLink
       v-for="event in visibleEvents"
       :key="`${event.id}-${event.slot.date}`"
-      :to="event.path"
+      :to="eventLink(event.path)"
       class="event-row"
     >
       <time :datetime="event.slot.date" class="event-date"

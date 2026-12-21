@@ -96,6 +96,8 @@ export default defineNuxtConfig({
         'lucide:play',
         'lucide:expand',
         'lucide:info',
+        'lucide:map-pin',
+        'lucide:images',
         'lucide:menu',
         'lucide:x',
       ],
