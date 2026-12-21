@@ -28,6 +28,7 @@ export default defineNuxtConfig({
     public: { turnstileSiteKey: '0x4AAAAAAFVXTP1ufSmtL9UJ' },
   },
   compatibilityDate: '2026-09-01',
+  sourcemap: { server: false, client: false },
   routeRules: {
     // Render forms at request time so Docker runtime Turnstile settings are used.
     '/boeken': { prerender: false },
@@ -102,9 +103,16 @@ export default defineNuxtConfig({
   },
   hooks: {
     'nitro:build:before'(nitro) {
-      // Docker renders the homepage and IPX variants at request time. Static exports still include both.
+      // Docker runs the live Nuxt Node server and serves routes, content dumps, and IPX on demand.
+      // Static exports (`pnpm generate`) still prerender all pages and images.
       if (!nitro.options.static) {
-        nitro.options.prerender.ignore.push(/^\/$/, /^\/_ipx\//)
+        nitro.options.prerender.routes = []
+        nitro.options.prerender.crawlLinks = false
+        for (const rule of Object.values(nitro.options.routeRules || {})) {
+          if (rule && typeof rule === 'object' && 'prerender' in rule) {
+            rule.prerender = false
+          }
+        }
       }
     },
     'vite:configResolved'(config) {
@@ -159,6 +167,11 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
+    esbuild: {
+      options: {
+        target: 'esnext',
+      },
+    },
     prerender: {
       crawlLinks: true,
       routes: ['/', ...contentRoutes],
