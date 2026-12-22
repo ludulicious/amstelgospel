@@ -3,4 +3,5 @@ icon: i-lucide-settings
 studio:
   view: single
   story: false
+  thumbnails: false
   previewUrl: /

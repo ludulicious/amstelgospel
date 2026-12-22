@@ -7,6 +7,7 @@ studio:
     - field: visible
       label: Visibility
   view: media
+  thumbnails: true
   media:
     directory: images
     formats: [jpg, jpeg, png, webp, gif]

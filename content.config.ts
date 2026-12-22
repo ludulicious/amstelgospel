@@ -38,18 +38,21 @@ const homePhoto = headerPhoto.extend({
 })
 
 const link = z.object({ label: z.string(), to: z.string() })
-const studioBlocks = z
+const studioConfig = z
   .object({
-    blocks: z.array(
-      z.object({
-        id: z.string(),
-        label: z.string(),
-        type: z.enum(['markdown', 'fields']),
-        component: z.string().optional(),
-        slot: z.string().optional(),
-        field: z.string().optional(),
-      }),
-    ),
+    story: z.boolean().optional(),
+    blocks: z
+      .array(
+        z.object({
+          id: z.string(),
+          label: z.string(),
+          type: z.enum(['markdown', 'fields']),
+          component: z.string().optional(),
+          slot: z.string().optional(),
+          field: z.string().optional(),
+        }),
+      )
+      .optional(),
   })
   .optional()
   .editor({ hidden: true })
@@ -219,6 +222,7 @@ export default defineContentConfig({
         title: z.string(),
         description: z.string(),
         motion: z.object({ play: z.string(), pause: z.string() }),
+        studio: studioConfig,
         sections: homeSections,
       }),
     }),
@@ -228,6 +232,7 @@ export default defineContentConfig({
       schema: z.object({
         pageName,
         title: z.string(),
+        studio: studioConfig,
         action: link.extend({
           icon: z.string().min(1),
           visible: z.boolean().default(true),
@@ -262,7 +267,7 @@ export default defineContentConfig({
         eyebrow: z.string(),
         image: headerPhoto,
         action: link.optional(),
-        studio: studioBlocks,
+        studio: studioConfig,
         information: z
           .object({
             eyebrow: z.string(),
@@ -334,7 +339,7 @@ export default defineContentConfig({
               ),
           })
           .optional(),
-        studio: studioBlocks,
+        studio: studioConfig,
         recap: eventRecap,
       }),
     }),
@@ -392,6 +397,7 @@ export default defineContentConfig({
         contactName: z.string(),
         footerTitle: z.string(),
         footerText: z.string(),
+        studio: studioConfig,
         copy: z.object({
           bookingEyebrow: z.string(),
           bookingTitle: z.string(),

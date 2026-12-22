@@ -1,6 +1,7 @@
 title: Faq
 icon: i-lucide-circle-help
 studio:
+  thumbnails: false
   filters:
     - field: category
       label: Category

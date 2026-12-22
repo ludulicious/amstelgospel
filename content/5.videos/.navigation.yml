@@ -7,6 +7,7 @@ studio:
     - field: visible
       label: Visibility
   view: media
+  thumbnails: true
   media:
     kind: video
     thumbnailAspectRatio: 16:9

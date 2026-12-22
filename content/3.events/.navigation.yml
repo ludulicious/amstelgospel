@@ -1,5 +1,6 @@
 title: Events
 icon: i-lucide-calendar-days
 studio:
+  thumbnails: true
   linkFields:
     - ticketUrl

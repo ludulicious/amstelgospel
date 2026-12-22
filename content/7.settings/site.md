@@ -1,6 +1,8 @@
 ---
 pageName: "Site-instellingen"
 title: Site instellingen
+studio:
+  story: false
 name: Amstel Gospel Choir
 tagline: Maak van je evenement een belevenis
 email: amstelgospelchoir@gmail.com
