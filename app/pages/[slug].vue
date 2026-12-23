@@ -62,9 +62,13 @@ useSeoMeta({
       }"
     >
       <div>
-        <p class="eyebrow">{{ page.eyebrow }}</p>
-        <h1>{{ page.tagline || page.title }}</h1>
-        <p class="inner-description">{{ page.description }}</p>
+        <p class="eyebrow" data-marpos-field="eyebrow">{{ page.eyebrow }}</p>
+        <h1 :data-marpos-field="page.tagline ? 'tagline' : 'title'">
+          {{ page.tagline || page.title }}
+        </h1>
+        <p class="inner-description" data-marpos-field="description">
+          {{ page.description }}
+        </p>
       </div>
       <PlacementPhoto
         v-if="
@@ -72,6 +76,7 @@ useSeoMeta({
             page.layout || 'story',
           )
         "
+        data-marpos-field="image.src"
         :photo="page.image"
         fetchpriority="high"
       />
@@ -102,7 +107,8 @@ useSeoMeta({
         v-if="page.action && page.layout === 'story'"
         :to="page.action.to"
         class="button button-ink story-cta"
-        >{{ page.action.label }}<UIcon name="i-lucide-arrow-up-right"
+        ><span data-marpos-field="action.label">{{ page.action.label }}</span
+        ><UIcon name="i-lucide-arrow-up-right"
       /></NuxtLink>
       <template v-if="page.layout === 'agenda'"
         ><div class="filter-buttons">

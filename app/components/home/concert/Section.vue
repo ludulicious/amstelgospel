@@ -50,7 +50,7 @@ const hasConcertTickets = computed(
     </div>
     <div class="concert-copy" data-reveal>
       <p class="eyebrow" data-marpos-field="eyebrow">{{ data.eyebrow }}</p>
-      <component :is="heading" :aria-label="data.title">
+      <component :is="heading" data-marpos-field="title" :aria-label="data.title">
         <span
           v-for="(word, index) in data.title.split(' ')"
           :key="index"
@@ -60,7 +60,9 @@ const hasConcertTickets = computed(
           >{{ word }}</span
         >
       </component>
-      <MDC :value="data.content" class="concert-content" />
+      <div data-marpos-field="content">
+        <MDC :value="data.content" class="concert-content" />
+      </div>
       <div class="concert-actions">
         <a
           v-if="hasConcertTickets"
@@ -77,11 +79,13 @@ const hasConcertTickets = computed(
         :is="aftermovie ? 'button' : 'div'"
         :type="aftermovie ? 'button' : undefined"
         :aria-label="aftermovie ? 'Bekijk de aftermovie van 2025' : undefined"
+        data-marpos-field="image.src"
         class="concert-photo-viewport"
         :class="{ 'concert-photo-play': aftermovie }"
         @click="aftermovie && (aftermovieOpen = true)"
       >
         <PlacementPhoto
+          data-marpos-field="image.src"
           :photo="data.image"
           :lightbox="!aftermovie"
           default-display="Vul het kader"

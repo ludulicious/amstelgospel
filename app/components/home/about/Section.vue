@@ -15,6 +15,7 @@ const data = computed(() => props.section.data)
   >
     <div class="intro-photo" data-reveal>
       <PlacementPhoto
+        data-marpos-field="image.src"
         :photo="data.image"
         default-display="Vul het kader"
         loading="lazy"

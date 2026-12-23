@@ -43,7 +43,11 @@ const agendaLink = computed(() =>
         <p class="eyebrow event-recap-eyebrow">
           {{ copy.eventRecapReportEyebrow }}
         </p>
-        <div v-if="reportMarkdown" class="prose-content">
+        <div
+          v-if="reportMarkdown"
+          data-marpos-field="recap.report"
+          class="prose-content"
+        >
           <MDC :value="reportMarkdown" />
         </div>
         <div v-else data-marpos-placement="story" class="story-region">
@@ -99,11 +103,15 @@ const agendaLink = computed(() =>
       <div class="section-heading event-recap-gallery-heading">
         <div>
           <p class="eyebrow">{{ copy.eventRecapEyebrow }}</p>
-          <h2>{{ photosHeading }}</h2>
+          <h2 data-marpos-field="recap.photosTitle">{{ photosHeading }}</h2>
         </div>
         <span>{{ formatCopy(copy.photoCount, { count: photos.length }) }}</span>
       </div>
-      <p v-if="photosCaption" class="event-recap-caption">
+      <p
+        v-if="photosCaption"
+        class="event-recap-caption"
+        data-marpos-field="recap.photosCaption"
+      >
         {{ photosCaption }}
       </p>
       <div
@@ -121,6 +129,7 @@ const agendaLink = computed(() =>
         >
           <PhotoTrigger
             class="event-recap-photo-trigger"
+            :data-marpos-field="`recap.photos.${index}.src`"
             :photo="{
               src: photo.fullSrc,
               alt: photo.alt,
@@ -129,6 +138,7 @@ const agendaLink = computed(() =>
             }"
           >
             <NuxtImg
+              :data-marpos-field="`recap.photos.${index}.src`"
               :src="photo.displaySrc"
               :alt="photo.alt"
               format="webp"

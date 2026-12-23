@@ -46,6 +46,7 @@ const lightboxPhoto = computed(() => ({
   <PhotoTrigger
     v-if="lightbox"
     :photo="lightboxPhoto"
+    :data-marpos-field="$attrs['data-marpos-field']"
     class="placement-photo-trigger"
   >
     <NuxtImg

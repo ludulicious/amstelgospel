@@ -132,8 +132,22 @@ useSeoMeta({
           <span>{{ accessLabel }}</span>
         </p>
         <p v-else class="eyebrow">{{ accessLabel }}</p>
-        <h1>{{ heading }}</h1>
-        <p v-if="isPast && recap?.summary?.trim()" class="event-recap-summary">
+        <h1
+          :data-marpos-field="
+            isPast && recap?.title?.trim()
+              ? 'recap.title'
+              : event.tagline
+                ? 'tagline'
+                : 'title'
+          "
+        >
+          {{ heading }}
+        </h1>
+        <p
+          v-if="isPast && recap?.summary?.trim()"
+          class="event-recap-summary"
+          data-marpos-field="recap.summary"
+        >
           {{ recap.summary }}
         </p>
         <div v-if="isPast" class="event-past-meta">
@@ -151,7 +165,7 @@ useSeoMeta({
           </ul>
         </div>
         <template v-else>
-          <p>{{ event.city }}</p>
+          <p data-marpos-field="city">{{ event.city }}</p>
           <ul class="event-schedule">
             <li v-for="(slot, index) in schedule" :key="index">
               <time :datetime="slot.date"
@@ -189,11 +203,13 @@ useSeoMeta({
       />
       <PlacementPhoto
         v-else-if="isPast && recapHeroPhoto?.src"
+        :data-marpos-field="event.image?.src ? 'image.src' : 'recap.photos.0.src'"
         :photo="recapHeroPhoto"
         fetchpriority="high"
       />
       <PlacementPhoto
         v-else-if="event.image?.src"
+        data-marpos-field="image.src"
         :photo="event.image"
         fetchpriority="high"
       />
@@ -226,10 +242,15 @@ useSeoMeta({
           </div>
           <div>
             <dt>{{ copy.eventWhereLabel }}</dt>
-            <dd>{{ event.location }}<br />{{ event.city }}</dd>
+            <dd>
+              <span data-marpos-field="location">{{ event.location }}</span
+              ><br /><span data-marpos-field="city">{{ event.city }}</span>
+            </dd>
           </div>
         </dl>
-        <p class="notice">{{ event.ticketStatus }}</p>
+        <p class="notice" data-marpos-field="ticketStatus">
+          {{ event.ticketStatus }}
+        </p>
         <a
           v-if="event.ticketUrl && event.access === 'public'"
           :href="event.ticketUrl"

@@ -89,12 +89,20 @@ const broadcastLink = computed(() => {
             <component :is="heading" data-marpos-field="title">{{
               data.title
             }}</component>
-            <div v-if="copyParts.intro" class="press-intro">
+            <div
+              v-if="copyParts.intro"
+              data-marpos-field="content"
+              class="press-intro"
+            >
               <MDC :value="copyParts.intro" />
             </div>
           </div>
           <div class="press-details">
-            <div v-if="copyParts.remainder" class="press-intro">
+            <div
+              v-if="copyParts.remainder"
+              data-marpos-field="content"
+              class="press-intro"
+            >
               <MDC :value="copyParts.remainder" />
             </div>
             <p v-if="data.broadcastAt" class="press-airtime">
@@ -127,7 +135,9 @@ const broadcastLink = computed(() => {
                 variant="link"
                 trailing-icon="i-lucide-arrow-right"
                 class="press-info"
-                >{{ data.infoLink.label }}</UButton
+                ><span data-marpos-field="infoLink.label">{{
+                  data.infoLink.label
+                }}</span></UButton
               >
             </div>
           </div>
@@ -138,6 +148,7 @@ const broadcastLink = computed(() => {
               v-for="(photo, index) in collage"
               :key="index"
               class="press-print"
+              :data-marpos-field="`collage.${index}.src`"
               :photo="{
                 src: sources?.[index]?.fullSrc || photo.src,
                 alt: photo.alt,
@@ -146,6 +157,7 @@ const broadcastLink = computed(() => {
               }"
             >
               <NuxtImg
+                :data-marpos-field="`collage.${index}.src`"
                 :src="sources?.[index]?.displaySrc || photo.src"
                 :alt="photo.alt"
                 width="1080"
@@ -183,10 +195,13 @@ const broadcastLink = computed(() => {
       <div class="prose-content">
         <PlacementPhoto
           v-if="data.image?.src"
+          data-marpos-field="image.src"
           :photo="data.image"
           default-display="Hele foto"
         />
-        <MDC v-if="data.closing" :value="data.closing" />
+        <div v-if="data.closing" data-marpos-field="closing">
+          <MDC :value="data.closing" />
+        </div>
       </div>
     </div>
   </article>

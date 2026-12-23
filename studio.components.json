@@ -8,12 +8,14 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/concert/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-ticket",
       "installRoot": "app/components/home/concert",
       "integrity": {
         "algorithm": "sha256",
-        "value": "82fe29aa6f8e135076620cafee154b66dcf1b20d655ae26eeb9b09bbde03dd0d"
+        "value": "81cb482bde366a519c7cba311a397ea0ef94d607126694a174c656fafb01147b"
       },
       "props": {
         "type": "object",
@@ -58,7 +60,10 @@
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
-                "enum": ["Hele foto", "Vul het kader"]
+                "enum": [
+                  "Hele foto",
+                  "Vul het kader"
+                ]
               },
               "focuspunt": {
                 "type": "string",
@@ -76,7 +81,11 @@
                 ]
               }
             },
-            "required": ["src", "alt", "weergave"],
+            "required": [
+              "src",
+              "alt",
+              "weergave"
+            ],
             "additionalProperties": false,
             "title": "Foto"
           },
@@ -92,7 +101,10 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Agendapagina"
           }
@@ -133,12 +145,14 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/press/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-newspaper",
       "installRoot": "app/components/home/press",
       "integrity": {
         "algorithm": "sha256",
-        "value": "eaafecd4706d52ac5fa92eb767f3c997dda9da1efd8ace520ab9bd30628cdee7"
+        "value": "6d5d67bb6ef867e9b73db6680246d5747d23832f44d35e513b6161a9fdaa7a31"
       },
       "props": {
         "type": "object",
@@ -201,7 +215,10 @@
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
-                "enum": ["Hele foto", "Vul het kader"]
+                "enum": [
+                  "Hele foto",
+                  "Vul het kader"
+                ]
               },
               "focuspunt": {
                 "type": "string",
@@ -219,7 +236,11 @@
                 ]
               }
             },
-            "required": ["src", "alt", "weergave"],
+            "required": [
+              "src",
+              "alt",
+              "weergave"
+            ],
             "additionalProperties": false,
             "title": "Persfoto"
           },
@@ -244,7 +265,10 @@
                   "title": "Alternatieve tekst"
                 }
               },
-              "required": ["src", "alt"],
+              "required": [
+                "src",
+                "alt"
+              ],
               "additionalProperties": false
             }
           },
@@ -265,11 +289,20 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false
           }
         },
-        "required": ["visible", "title", "description", "content", "closing"],
+        "required": [
+          "visible",
+          "title",
+          "description",
+          "content",
+          "closing"
+        ],
         "additionalProperties": false
       },
       "example": {
@@ -300,12 +333,14 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/hero/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-mic-vocal",
       "installRoot": "app/components/home/hero",
       "integrity": {
         "algorithm": "sha256",
-        "value": "3c6f3b34a652409e71643fa61f795f00ff9ca9b3b9a27dea33425ae29180bb4b"
+        "value": "92ba289d4cf427325250f41fceaf954335a83608302ed2c4243e194ab245c188"
       },
       "props": {
         "type": "object",
@@ -331,7 +366,10 @@
           "weergave": {
             "type": "string",
             "title": "Weergave",
-            "enum": ["Hele foto", "Vul het kader"]
+            "enum": [
+              "Hele foto",
+              "Vul het kader"
+            ]
           },
           "focuspunt": {
             "type": "string",
@@ -375,7 +413,10 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Eerste knop"
           },
@@ -391,7 +432,10 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Tweede knop"
           }
@@ -415,7 +459,11 @@
         "alt": "Koor zingt met handen omhoog",
         "weergave": "Vul het kader",
         "eyebrow": "Gospel met hart & soul",
-        "headline": ["Voel de", "muziek", "De energie bruist"],
+        "headline": [
+          "Voel de",
+          "muziek",
+          "De energie bruist"
+        ],
         "intro": "Van de eerste noot tot dat ene kippenvelmoment. Wij zijn Amstel Gospel Choir. Muziek die raakt, energie die verbindt.",
         "primary": {
           "label": "Boek Amstel Gospel Choir",
@@ -434,7 +482,9 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/strip/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-music-2",
       "installRoot": "app/components/home/strip",
       "integrity": {
@@ -461,7 +511,11 @@
             }
           }
         },
-        "required": ["visible", "label", "items"],
+        "required": [
+          "visible",
+          "label",
+          "items"
+        ],
         "additionalProperties": false
       },
       "example": {
@@ -482,12 +536,14 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/about/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-users",
       "installRoot": "app/components/home/about",
       "integrity": {
         "algorithm": "sha256",
-        "value": "5ca4df0e6adbb7c09a6c07af8d5e9b25fd9ffcad58304fd7cce36d81ec35194b"
+        "value": "4bc30b1ced28583c50eb4ca2fd18019a5b737491535b0c87f0909f4baf7d694c"
       },
       "props": {
         "type": "object",
@@ -528,7 +584,10 @@
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
-                "enum": ["Hele foto", "Vul het kader"]
+                "enum": [
+                  "Hele foto",
+                  "Vul het kader"
+                ]
               },
               "focuspunt": {
                 "type": "string",
@@ -546,7 +605,11 @@
                 ]
               }
             },
-            "required": ["src", "alt", "weergave"],
+            "required": [
+              "src",
+              "alt",
+              "weergave"
+            ],
             "additionalProperties": false,
             "title": "Foto"
           },
@@ -562,12 +625,22 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Link"
           }
         },
-        "required": ["visible", "title", "eyebrow", "text", "image", "link"],
+        "required": [
+          "visible",
+          "title",
+          "eyebrow",
+          "text",
+          "image",
+          "link"
+        ],
         "additionalProperties": false
       },
       "example": {
@@ -594,7 +667,9 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/agenda/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-calendar-days",
       "installRoot": "app/components/home/agenda",
       "integrity": {
@@ -625,7 +700,10 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Agendalink"
           },
@@ -671,7 +749,9 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/join/Section.vue",
-      "placement": ["section"],
+      "placement": [
+        "section"
+      ],
       "icon": "i-lucide-user-round-plus",
       "installRoot": "app/components/home/join",
       "integrity": {
@@ -706,7 +786,10 @@
                 "title": "Bestemming"
               }
             },
-            "required": ["label", "to"],
+            "required": [
+              "label",
+              "to"
+            ],
             "additionalProperties": false,
             "title": "Link"
           },
@@ -718,7 +801,13 @@
             }
           }
         },
-        "required": ["visible", "title", "text", "link", "words"],
+        "required": [
+          "visible",
+          "title",
+          "text",
+          "link",
+          "words"
+        ],
         "additionalProperties": false
       },
       "example": {
@@ -729,7 +818,10 @@
           "label": "Kom een keer meezingen",
           "to": "/meezingen"
         },
-        "words": ["SING", "IT!"]
+        "words": [
+          "SING",
+          "IT!"
+        ]
       }
     }
   ]

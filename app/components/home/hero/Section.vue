@@ -48,6 +48,7 @@ const data = computed(() => props.section.data)
     <div class="hero-photo-wrap" data-reveal>
       <div class="hero-photo">
         <PlacementPhoto
+          data-marpos-field="src"
           :photo="data"
           default-display="Vul het kader"
           :loading="hasConcert ? 'lazy' : 'eager'"
