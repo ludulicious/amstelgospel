@@ -86,7 +86,9 @@ const broadcastLink = computed(() => {
       <div class="press-feature" :class="{ 'has-photos': collage.length }">
         <div class="press-headline">
           <div class="press-lead">
-            <component :is="heading">{{ data.title }}</component>
+            <component :is="heading" data-marpos-field="title">{{
+              data.title
+            }}</component>
             <div v-if="copyParts.intro" class="press-intro">
               <MDC :value="copyParts.intro" />
             </div>
@@ -96,7 +98,9 @@ const broadcastLink = computed(() => {
               <MDC :value="copyParts.remainder" />
             </div>
             <p v-if="data.broadcastAt" class="press-airtime">
-              Uitzending bij 1Amstelveen op {{ data.broadcastAt }}.
+              Uitzending bij 1Amstelveen op
+              <span data-marpos-field="broadcastAt">{{ data.broadcastAt }}</span
+              >.
             </p>
             <div class="press-actions">
               <div class="press-watch">
@@ -156,7 +160,10 @@ const broadcastLink = computed(() => {
               />
             </PhotoTrigger>
           </div>
-          <figcaption v-if="data.collageCaption">
+          <figcaption
+            v-if="data.collageCaption"
+            data-marpos-field="collageCaption"
+          >
             {{ data.collageCaption }}
           </figcaption>
         </figure>

@@ -15,10 +15,13 @@ const data = computed(() => props.section.data)
   >
     <UIcon name="i-lucide-mic-vocal" class="join-mic" aria-hidden="true" />
     <div data-reveal>
-      <component :is="heading">{{ data.title }}</component>
-      <p>{{ data.text }}</p>
+      <component :is="heading" data-marpos-field="title">{{
+        data.title
+      }}</component>
+      <p data-marpos-field="text">{{ data.text }}</p>
       <NuxtLink :to="data.link.to" class="button button-ink"
-        >{{ data.link.label }}<UIcon name="i-lucide-arrow-up-right"
+        ><span data-marpos-field="link.label">{{ data.link.label }}</span
+        ><UIcon name="i-lucide-arrow-up-right"
       /></NuxtLink>
     </div>
     <span class="join-word" aria-hidden="true"

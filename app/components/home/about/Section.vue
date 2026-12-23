@@ -21,11 +21,14 @@ const data = computed(() => props.section.data)
       />
     </div>
     <div class="intro-copy" data-reveal>
-      <p class="eyebrow">{{ data.eyebrow }}</p>
-      <component :is="heading">{{ data.title }}</component>
-      <p>{{ data.text }}</p>
+      <p class="eyebrow" data-marpos-field="eyebrow">{{ data.eyebrow }}</p>
+      <component :is="heading" data-marpos-field="title">{{
+        data.title
+      }}</component>
+      <p data-marpos-field="text">{{ data.text }}</p>
       <NuxtLink class="text-link" :to="data.link.to"
-        >{{ data.link.label }}<UIcon name="i-lucide-arrow-up-right"
+        ><span data-marpos-field="link.label">{{ data.link.label }}</span
+        ><UIcon name="i-lucide-arrow-up-right"
       /></NuxtLink>
     </div>
   </section>

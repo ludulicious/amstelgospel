@@ -18,8 +18,9 @@ const data = computed(() => props.section.data)
         class="music-track-group"
         :aria-hidden="copy === 2 ? true : undefined"
       >
-        <span v-for="item in data.items" :key="item"
-          ><span aria-hidden="true">✳</span>{{ item }}</span
+        <span v-for="(item, index) in data.items" :key="index"
+          ><span aria-hidden="true">✳</span
+          ><span :data-marpos-field="`items.${index}`">{{ item }}</span></span
         >
       </div>
     </div>

@@ -82,7 +82,9 @@ useSeoMeta({
           'content-columns': page.layout === 'booking',
         }"
       >
-        <ContentRenderer :value="page" class="prose-content" />
+        <div data-marpos-placement="story" class="story-region">
+          <ContentRenderer :value="page" class="prose-content" />
+        </div>
         <aside v-if="page.layout === 'booking' && site" class="practical-box">
           <p class="eyebrow">{{ copy.bookingEyebrow }}</p>
           <h2>{{ copy.bookingTitle }}</h2>

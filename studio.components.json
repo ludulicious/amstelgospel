@@ -13,7 +13,7 @@
       "installRoot": "app/components/home/concert",
       "integrity": {
         "algorithm": "sha256",
-        "value": "2a812a8f6bdac5222d9f6dc39196598a43774f40daf2360a3529b7336ebdffd0"
+        "value": "82fe29aa6f8e135076620cafee154b66dcf1b20d655ae26eeb9b09bbde03dd0d"
       },
       "props": {
         "type": "object",
@@ -23,22 +23,38 @@
             "title": "Zichtbaar",
             "default": true
           },
-          "title": { "type": "string", "title": "Titel" },
-          "eyebrow": { "type": "string", "title": "Bovenregel" },
+          "title": {
+            "type": "string",
+            "title": "Titel"
+          },
+          "eyebrow": {
+            "type": "string",
+            "title": "Bovenregel"
+          },
           "description": {
             "type": "string",
             "title": "Omschrijving voor zoekmachines"
           },
-          "content": { "type": "string", "title": "Concerttekst (Markdown)" },
+          "content": {
+            "type": "string",
+            "title": "Concerttekst (Markdown)"
+          },
           "image": {
             "type": "object",
             "properties": {
               "src": {
                 "type": "string",
                 "title": "Foto",
-                "$content": { "editor": { "input": "media" } }
+                "$content": {
+                  "editor": {
+                    "input": "media"
+                  }
+                }
               },
-              "alt": { "type": "string", "title": "Alternatieve tekst" },
+              "alt": {
+                "type": "string",
+                "title": "Alternatieve tekst"
+              },
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
@@ -67,8 +83,14 @@
           "link": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -111,14 +133,12 @@
       "componentVersion": "1.0.0",
       "local": true,
       "component": "app/components/home/press/Section.vue",
-      "placement": [
-        "section"
-      ],
+      "placement": ["section"],
       "icon": "i-lucide-newspaper",
       "installRoot": "app/components/home/press",
       "integrity": {
         "algorithm": "sha256",
-        "value": "d312f3b541ae348df425257fc7e2a5d5394011a95ac8399403e84344a4332c73"
+        "value": "eaafecd4706d52ac5fa92eb767f3c997dda9da1efd8ace520ab9bd30628cdee7"
       },
       "props": {
         "type": "object",
@@ -140,7 +160,9 @@
             "type": "string",
             "title": "Bericht onder de titel",
             "$content": {
-              "editor": { "input": "markdown" }
+              "editor": {
+                "input": "markdown"
+              }
             }
           },
           "broadcastAt": {
@@ -155,7 +177,9 @@
             "type": "string",
             "title": "Tekst onder de banner",
             "$content": {
-              "editor": { "input": "markdown" }
+              "editor": {
+                "input": "markdown"
+              }
             }
           },
           "image": {
@@ -177,10 +201,7 @@
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
-                "enum": [
-                  "Hele foto",
-                  "Vul het kader"
-                ]
+                "enum": ["Hele foto", "Vul het kader"]
               },
               "focuspunt": {
                 "type": "string",
@@ -198,11 +219,7 @@
                 ]
               }
             },
-            "required": [
-              "src",
-              "alt",
-              "weergave"
-            ],
+            "required": ["src", "alt", "weergave"],
             "additionalProperties": false,
             "title": "Persfoto"
           },
@@ -227,10 +244,7 @@
                   "title": "Alternatieve tekst"
                 }
               },
-              "required": [
-                "src",
-                "alt"
-              ],
+              "required": ["src", "alt"],
               "additionalProperties": false
             }
           },
@@ -251,20 +265,11 @@
                 "title": "Bestemming"
               }
             },
-            "required": [
-              "label",
-              "to"
-            ],
+            "required": ["label", "to"],
             "additionalProperties": false
           }
         },
-        "required": [
-          "visible",
-          "title",
-          "description",
-          "content",
-          "closing"
-        ],
+        "required": ["visible", "title", "description", "content", "closing"],
         "additionalProperties": false
       },
       "example": {
@@ -300,7 +305,7 @@
       "installRoot": "app/components/home/hero",
       "integrity": {
         "algorithm": "sha256",
-        "value": "0f3f509886911cfa26073278259ef32f463cf4caa208d84fb0dc4b03606d73dc"
+        "value": "3c6f3b34a652409e71643fa61f795f00ff9ca9b3b9a27dea33425ae29180bb4b"
       },
       "props": {
         "type": "object",
@@ -313,9 +318,16 @@
           "src": {
             "type": "string",
             "title": "Foto",
-            "$content": { "editor": { "input": "media" } }
+            "$content": {
+              "editor": {
+                "input": "media"
+              }
+            }
           },
-          "alt": { "type": "string", "title": "Alternatieve tekst" },
+          "alt": {
+            "type": "string",
+            "title": "Alternatieve tekst"
+          },
           "weergave": {
             "type": "string",
             "title": "Weergave",
@@ -336,18 +348,32 @@
               "Rechtsonder"
             ]
           },
-          "eyebrow": { "type": "string", "title": "Bovenregel" },
+          "eyebrow": {
+            "type": "string",
+            "title": "Bovenregel"
+          },
           "headline": {
             "type": "array",
             "title": "Kopregels",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           },
-          "intro": { "type": "string", "title": "Introductietekst" },
+          "intro": {
+            "type": "string",
+            "title": "Introductietekst"
+          },
           "primary": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -356,8 +382,14 @@
           "secondary": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -385,8 +417,14 @@
         "eyebrow": "Gospel met hart & soul",
         "headline": ["Voel de", "muziek", "De energie bruist"],
         "intro": "Van de eerste noot tot dat ene kippenvelmoment. Wij zijn Amstel Gospel Choir. Muziek die raakt, energie die verbindt.",
-        "primary": { "label": "Boek Amstel Gospel Choir", "to": "/boeken" },
-        "secondary": { "label": "", "to": "" }
+        "primary": {
+          "label": "Boek Amstel Gospel Choir",
+          "to": "/boeken"
+        },
+        "secondary": {
+          "label": "",
+          "to": ""
+        }
       }
     },
     {
@@ -401,7 +439,7 @@
       "installRoot": "app/components/home/strip",
       "integrity": {
         "algorithm": "sha256",
-        "value": "daee9a3a1b13d6e1f454fa8fb9e89b3cc784473ad1e5447a6e0ab5829e815e21"
+        "value": "bceb97a4f0793fd8b660f463d3a8cf5a63e2d5f52f3af823131ad126b89bab97"
       },
       "props": {
         "type": "object",
@@ -411,11 +449,16 @@
             "title": "Zichtbaar",
             "default": true
           },
-          "label": { "type": "string", "title": "Toegankelijke naam" },
+          "label": {
+            "type": "string",
+            "title": "Toegankelijke naam"
+          },
           "items": {
             "type": "array",
             "title": "Teksten",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": ["visible", "label", "items"],
@@ -444,7 +487,7 @@
       "installRoot": "app/components/home/about",
       "integrity": {
         "algorithm": "sha256",
-        "value": "6a23d04e7e95cc5b497b757a8477584f67a77de2166aba105ba982f31b6f9c6b"
+        "value": "5ca4df0e6adbb7c09a6c07af8d5e9b25fd9ffcad58304fd7cce36d81ec35194b"
       },
       "props": {
         "type": "object",
@@ -454,18 +497,34 @@
             "title": "Zichtbaar",
             "default": true
           },
-          "title": { "type": "string", "title": "Titel" },
-          "eyebrow": { "type": "string", "title": "Bovenregel" },
-          "text": { "type": "string", "title": "Tekst" },
+          "title": {
+            "type": "string",
+            "title": "Titel"
+          },
+          "eyebrow": {
+            "type": "string",
+            "title": "Bovenregel"
+          },
+          "text": {
+            "type": "string",
+            "title": "Tekst"
+          },
           "image": {
             "type": "object",
             "properties": {
               "src": {
                 "type": "string",
                 "title": "Foto",
-                "$content": { "editor": { "input": "media" } }
+                "$content": {
+                  "editor": {
+                    "input": "media"
+                  }
+                }
               },
-              "alt": { "type": "string", "title": "Alternatieve tekst" },
+              "alt": {
+                "type": "string",
+                "title": "Alternatieve tekst"
+              },
               "weergave": {
                 "type": "string",
                 "title": "Weergave",
@@ -494,8 +553,14 @@
           "link": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -516,7 +581,10 @@
           "weergave": "Vul het kader",
           "focuspunt": "Midden"
         },
-        "link": { "label": "Dit is Amstel Gospel Choir", "to": "/over-ons" }
+        "link": {
+          "label": "Dit is Amstel Gospel Choir",
+          "to": "/over-ons"
+        }
       }
     },
     {
@@ -531,7 +599,7 @@
       "installRoot": "app/components/home/agenda",
       "integrity": {
         "algorithm": "sha256",
-        "value": "3e781af040019f58e578eb9eaf253311a2b402097656c0d5c8543652396f8553"
+        "value": "41da1ab100fdd71fe1fcbde282e759fba72633d991ef1eb331eba14ba42f4ec0"
       },
       "props": {
         "type": "object",
@@ -541,12 +609,21 @@
             "title": "Zichtbaar",
             "default": true
           },
-          "title": { "type": "string", "title": "Titel" },
+          "title": {
+            "type": "string",
+            "title": "Titel"
+          },
           "link": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -578,7 +655,10 @@
       "example": {
         "visible": true,
         "title": "",
-        "link": { "label": "Concertagenda", "to": "/agenda" },
+        "link": {
+          "label": "Concertagenda",
+          "to": "/agenda"
+        },
         "publicLabel": "Live concert",
         "privateLabel": "Besloten optreden",
         "emptyText": "Nieuwe concerten volgen. Houd onze socials in de gaten!"
@@ -596,7 +676,7 @@
       "installRoot": "app/components/home/join",
       "integrity": {
         "algorithm": "sha256",
-        "value": "aa2968333f70192a29b28c843879c2d650673a307f6b69adfc4b3db406006c57"
+        "value": "8d92732c6fb5046727b581b0976c30fdbf753e5ce81577cb4709736be6f82f0d"
       },
       "props": {
         "type": "object",
@@ -606,13 +686,25 @@
             "title": "Zichtbaar",
             "default": true
           },
-          "title": { "type": "string", "title": "Titel" },
-          "text": { "type": "string", "title": "Tekst" },
+          "title": {
+            "type": "string",
+            "title": "Titel"
+          },
+          "text": {
+            "type": "string",
+            "title": "Tekst"
+          },
           "link": {
             "type": "object",
             "properties": {
-              "label": { "type": "string", "title": "Linktekst" },
-              "to": { "type": "string", "title": "Bestemming" }
+              "label": {
+                "type": "string",
+                "title": "Linktekst"
+              },
+              "to": {
+                "type": "string",
+                "title": "Bestemming"
+              }
             },
             "required": ["label", "to"],
             "additionalProperties": false,
@@ -621,7 +713,9 @@
           "words": {
             "type": "array",
             "title": "Decoratieve woorden",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": ["visible", "title", "text", "link", "words"],
@@ -631,7 +725,10 @@
         "visible": true,
         "title": "Jouw dinsdag kan wel wat gospel gebruiken.",
         "text": "Samen zingen geeft energie. Kom luisteren, zing mee en ontdek of onze AGC-familie bij je past. Er is nu een wachtlijst, maar een repetitie bezoeken kan altijd.",
-        "link": { "label": "Kom een keer meezingen", "to": "/meezingen" },
+        "link": {
+          "label": "Kom een keer meezingen",
+          "to": "/meezingen"
+        },
         "words": ["SING", "IT!"]
       }
     }

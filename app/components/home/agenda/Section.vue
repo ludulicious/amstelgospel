@@ -14,9 +14,12 @@ const data = computed(() => props.section.data)
     class="agenda-section page-pad"
   >
     <div class="section-heading" data-reveal>
-      <component :is="heading">{{ data.title }}</component>
+      <component :is="heading" data-marpos-field="title">{{
+        data.title
+      }}</component>
       <NuxtLink :to="data.link.to" class="text-link"
-        >{{ data.link.label }}<UIcon name="i-lucide-arrow-right"
+        ><span data-marpos-field="link.label">{{ data.link.label }}</span
+        ><UIcon name="i-lucide-arrow-right"
       /></NuxtLink>
     </div>
     <EventList

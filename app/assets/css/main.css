@@ -631,6 +631,9 @@ p {
 .page-content {
   padding-block: var(--space-20);
 }
+.story-region {
+  max-width: 68ch;
+}
 .prose-content {
   max-width: 68ch;
   font-size: 18px;
@@ -870,6 +873,7 @@ dd {
 .faq-section > .text-link {
   margin-top: var(--space-6);
 }
+.page-support .story-region,
 .page-support .prose-content {
   max-width: none;
   width: 100%;

@@ -49,7 +49,7 @@ const hasConcertTickets = computed(
       />
     </div>
     <div class="concert-copy" data-reveal>
-      <p class="eyebrow">{{ data.eyebrow }}</p>
+      <p class="eyebrow" data-marpos-field="eyebrow">{{ data.eyebrow }}</p>
       <component :is="heading" :aria-label="data.title">
         <span
           v-for="(word, index) in data.title.split(' ')"

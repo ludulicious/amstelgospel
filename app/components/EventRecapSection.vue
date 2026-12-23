@@ -46,7 +46,9 @@ const agendaLink = computed(() =>
         <div v-if="reportMarkdown" class="prose-content">
           <MDC :value="reportMarkdown" />
         </div>
-        <ContentRenderer v-else :value="event" class="prose-content" />
+        <div v-else data-marpos-placement="story" class="story-region">
+          <ContentRenderer :value="event" class="prose-content" />
+        </div>
       </div>
 
       <aside class="event-archive-card">

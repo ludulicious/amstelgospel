@@ -206,7 +206,9 @@ useSeoMeta({
       :copy="copy"
     />
     <div v-else class="page-content page-pad content-columns">
-      <ContentRenderer :value="event" class="prose-content" />
+      <div data-marpos-placement="story" class="story-region">
+        <ContentRenderer :value="event" class="prose-content" />
+      </div>
       <aside class="practical-box">
         <h2>{{ copy.eventPracticalTitle }}</h2>
         <dl>
